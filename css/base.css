@@ -10,22 +10,24 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 
 /* Controls shared by the floor, the drink page and the menu */
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.solid{height:var(--button);border-radius:var(--corner);background:var(--ink);color:#fff;padding:0 16px;font-size:15px;font-weight:700}
-.solid:hover{background:var(--ink-deep)}
+.outline,.split{color:var(--stroke)}
+.outline{height:var(--button);border:1px solid var(--stroke);border-radius:var(--corner);padding:0 16px;font-size:15px;font-weight:700}
+.outline.icon{display:grid;place-items:center;width:var(--button);padding:0}
+.outline:hover{background:var(--stroke);color:#fff}
 .close{position:fixed;right:22px;top:20px;z-index:12}
 .logo{position:fixed;left:22px;top:20px;z-index:6}
 .logo img{display:block;width:104px;height:auto;filter:drop-shadow(0 0 5px var(--floor)) drop-shadow(0 0 5px var(--floor))}
 #detail .logo img{filter:none}
 /* A button made of two boxes: an icon and a word */
 .split{display:flex;height:var(--button);font-size:15px;font-weight:700;line-height:1;white-space:nowrap}
-.split .ico,.split span{box-sizing:border-box;height:100%;background:var(--floor);border:1px solid #38313080;border-radius:var(--corner)}
+.split .ico,.split span{box-sizing:border-box;height:100%;border:1px solid var(--stroke);border-radius:var(--corner)}
 .split .ico{width:var(--button);padding:calc((var(--button) - 22px)/2)}
 .split span{display:flex;align-items:center;padding:0 14px 1px;margin-left:-1px}
-.split:hover .ico,.split:hover span{background:var(--card)}
-.split.dark{color:#fff}
-.split.dark .ico,.split.dark span{background:var(--ink);border-color:var(--ink)}
-.split.dark span{margin-left:0}
-.split.dark:hover .ico,.split.dark:hover span{background:var(--ink-deep)}
+.split:hover .ico,.split:hover span{background:var(--stroke);color:#fff}
+.split.glass{color:#fff;border-radius:var(--corner);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.split.glass .ico,.split.glass span{border-color:transparent;background:none}
+.split.glass span{border-left-color:#ffffff2e;border-radius:0}
+.split.glass:hover{background:var(--glass-hover)}
 @keyframes in{from{opacity:0}}
 @media(max-width:900px){.close{right:14px;top:14px}.logo{left:14px;top:16px}.logo img{width:92px}}
 

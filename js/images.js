@@ -67,14 +67,6 @@ function castShadow(drink, img) {
   return soft;
 }
 
-// A close look at the top of the drink. The canvas fills its box.
-export function paintCloseup(el, drink, { img }) {
-  const p = shape(drink), width = p.w * .62, height = width * 4 / 3;
-  const canvas = newCanvas(Math.round(width), Math.round(height));
-  canvas.getContext('2d').drawImage(img, p.x + p.w * .3, p.y + p.h * .03, width, height, 0, 0, canvas.width, canvas.height);
-  el.replaceChildren(canvas);
-}
-
 // Paints a loaded picture and its shadow into el, standing on el's (0,0).
 // Both grow from that point, so a cup that scales up on hover stays put with its shadow attached.
 export function paint(el, drink, { img, shadow }, height, pixels) {

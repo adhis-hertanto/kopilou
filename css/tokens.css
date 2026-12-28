@@ -5,7 +5,11 @@
   color-scheme:light;
   --floor:#ddd5cb;
   --ink:#383130;
-  --ink-deep:#1f1c1d;
+  --stroke:#000;                      /* outline, icon and text of every button except the menu */
+  --glass:#000000bd;                    /* black glass: the menu button and the cursor */
+  --glass-hover:#000000e0;
+  --glass-blur:blur(14px) saturate(1.6);
+  --glass-edge:inset 0 0 0 1px #ffffff2e;
   --card:#fafafa;
   --card-hover:#e6e4e4;
   --round:99px;

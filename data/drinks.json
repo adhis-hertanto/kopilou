@@ -2,6 +2,7 @@
   {
     "id": "kampung-latte",
     "name": "Kampung Latte",
+    "description": "Our modern take on the local brew: bold kampung kopi swirled with milk.",
     "group": "Kampung Kopi",
     "tint": "#e6cf9f",
     "badge": "Top seller",
@@ -12,6 +13,7 @@
   {
     "id": "kampung-vanilla",
     "name": "Kampung Vanilla",
+    "description": "Bold kampung kopi poured over a creamy vanilla base.",
     "group": "Kampung Kopi",
     "tint": "#ece4c4",
     "image": "assets/cups/kampung-vanilla.webp",
@@ -21,6 +23,7 @@
   {
     "id": "kampung-rose",
     "name": "Kampung Rose",
+    "description": "Bold kampung kopi over a soft pink layer of rose milk.",
     "group": "Kampung Kopi",
     "tint": "#f0c9d6",
     "image": "assets/cups/kampung-rose.webp",
@@ -30,6 +33,7 @@
   {
     "id": "hitam-putih-vanilla",
     "name": "Hitam Putih Vanilla",
+    "description": "Black kopi below, thick vanilla cream on top. Hitam putih, just like the name.",
     "group": "Kampung Kopi",
     "tint": "#ddd3bf",
     "image": "assets/cups/hitam-putih-vanilla.webp",
@@ -39,6 +43,7 @@
   {
     "id": "butternut-latte",
     "name": "Butternut Latte",
+    "description": "A kampung kopi latte with a golden drizzle, a layer of cream and a crumble on top.",
     "group": "Kampung Kopi",
     "tint": "#e9bf86",
     "badge": "Top seller",
@@ -49,6 +54,7 @@
   {
     "id": "espresso",
     "name": "Espresso",
+    "description": "A short, strong shot with a golden crema.",
     "group": "Espresso",
     "tint": "#d9b594",
     "image": "assets/cups/espresso.webp",
@@ -59,6 +65,7 @@
   {
     "id": "black",
     "name": "Black",
+    "description": "Espresso and water, nothing else. Clean and bold.",
     "group": "Espresso",
     "tint": "#cfc4bc",
     "image": "assets/cups/black.webp",
@@ -68,6 +75,7 @@
   {
     "id": "latte",
     "name": "Latte",
+    "description": "Espresso and milk, smooth and easy to drink.",
     "group": "Espresso",
     "tint": "#e6cdb0",
     "image": "assets/cups/latte.webp",
@@ -77,6 +85,7 @@
   {
     "id": "cappucino",
     "name": "Cappucino",
+    "description": "Espresso and milk under a thick cap of foam, dusted with cocoa.",
     "group": "Espresso",
     "tint": "#e3cbb2",
     "image": "assets/cups/cappucino.webp",
@@ -86,6 +95,7 @@
   {
     "id": "spanish-latte",
     "name": "Spanish Latte",
+    "description": "Espresso over sweet, creamy milk. Richer than a latte.",
     "group": "Espresso",
     "tint": "#efdcae",
     "image": "assets/cups/spanish-latte.webp",
@@ -95,6 +105,7 @@
   {
     "id": "raspberry-latte",
     "name": "Raspberry Latte",
+    "description": "Espresso over pink raspberry milk, fruity and creamy.",
     "group": "Espresso",
     "tint": "#f0c2d0",
     "badge": "Recommended",
@@ -105,6 +116,7 @@
   {
     "id": "caramel-macchiato",
     "name": "Caramel Macchiato",
+    "description": "Espresso and milk with ribbons of caramel down the cup.",
     "group": "Espresso",
     "tint": "#eac696",
     "image": "assets/cups/caramel-macchiato.webp",
@@ -114,6 +126,7 @@
   {
     "id": "koko-asli",
     "name": "Koko Asli",
+    "description": "Our original koko. Smooth, chocolatey and simple.",
     "group": "Koko",
     "tint": "#d6bba9",
     "image": "assets/cups/koko-asli.webp",
@@ -123,6 +136,7 @@
   {
     "id": "mocha-kampung",
     "name": "Mocha Kampung",
+    "description": "Koko and kampung kopi in one cup, deep and chocolatey.",
     "group": "Koko",
     "tint": "#d9bd9f",
     "image": "assets/cups/mocha-kampung.webp",
@@ -132,6 +146,7 @@
   {
     "id": "mocha-espresso",
     "name": "Mocha Espresso",
+    "description": "Koko with a shot of espresso, for a stronger chocolate fix.",
     "group": "Koko",
     "tint": "#dcbfa8",
     "image": "assets/cups/mocha-espresso.webp",
@@ -141,6 +156,7 @@
   {
     "id": "koko-strawberry",
     "name": "Koko Strawberry",
+    "description": "Dark koko over sweet pink strawberry milk.",
     "group": "Koko",
     "tint": "#f0b3b6",
     "image": "assets/cups/koko-strawberry.webp",
@@ -150,6 +166,7 @@
   {
     "id": "koko-mint",
     "name": "Koko Mint",
+    "description": "Dark koko over a cool layer of mint.",
     "group": "Koko",
     "tint": "#b5e6d0",
     "badge": "Recommended",
@@ -160,6 +177,7 @@
   {
     "id": "koko-krim-sea-salt",
     "name": "Koko Krim Sea Salt",
+    "description": "Rich koko under a cap of sea salt cream, dusted with cocoa.",
     "group": "Koko",
     "tint": "#d8cbc2",
     "image": "assets/cups/koko-krim-sea-salt.webp",
@@ -169,6 +187,7 @@
   {
     "id": "koko-raspberry",
     "name": "Koko Raspberry",
+    "description": "Dark koko over a fruity pink layer of raspberry.",
     "group": "Koko",
     "tint": "#eeb8c4",
     "image": "assets/cups/koko-raspberry.webp",
@@ -178,6 +197,7 @@
   {
     "id": "matcha-latte",
     "name": "Matcha Latte",
+    "description": "Matcha poured over milk, earthy and smooth.",
     "group": "Matcha",
     "tint": "#cfdca0",
     "image": "assets/cups/matcha-latte.webp",
@@ -187,6 +207,7 @@
   {
     "id": "matcha-oat",
     "name": "Matcha Oat",
+    "description": "Matcha poured over oat milk, mellow and lightly nutty.",
     "group": "Matcha",
     "tint": "#dadfb2",
     "image": "assets/cups/matcha-oat.webp",
@@ -196,6 +217,7 @@
   {
     "id": "matcha-cream",
     "name": "Matcha Cream",
+    "description": "Matcha under a thick layer of cream, dusted with more matcha.",
     "group": "Matcha",
     "tint": "#c6d695",
     "image": "assets/cups/matcha-cream.webp",
@@ -205,6 +227,7 @@
   {
     "id": "hojicha",
     "name": "Hojicha",
+    "description": "Roasted green tea and milk, warm and toasty in flavour.",
     "group": "Matcha",
     "tint": "#dccbb6",
     "image": "assets/cups/hojicha.webp",
@@ -214,6 +237,7 @@
   {
     "id": "matcha-honey-longan",
     "name": "Matcha Honey Longan",
+    "description": "Matcha over a honey and longan base, sweet and floral.",
     "group": "Matcha",
     "tint": "#ead9a6",
     "badge": "Recommended",
@@ -224,6 +248,7 @@
   {
     "id": "matcha-strawberry",
     "name": "Matcha Strawberry",
+    "description": "Matcha, milk and strawberry, in three bright layers.",
     "group": "Matcha",
     "tint": "#f0bdb8",
     "image": "assets/cups/matcha-strawberry.webp",
@@ -233,6 +258,7 @@
   {
     "id": "pure-press-orange",
     "name": "Pure Press Orange",
+    "description": "Pressed orange, bright and full of sunshine.",
     "group": "Refresher",
     "tint": "#fcd268",
     "image": "assets/cups/pure-press-orange.webp",
@@ -241,6 +267,7 @@
   {
     "id": "lychee-lemon-bloom",
     "name": "Lychee Lemon Bloom",
+    "description": "Lychee and lemon with a floral touch of rose.",
     "group": "Refresher",
     "tint": "#f7c0c4",
     "badge": "Top seller",
@@ -250,6 +277,7 @@
   {
     "id": "blueberry-lemonade",
     "name": "Blueberry Lemonade",
+    "description": "Tangy lemonade with sweet, juicy blueberries.",
     "group": "Refresher",
     "tint": "#c3c6ec",
     "image": "assets/cups/blueberry-lemonade.webp",
@@ -258,6 +286,7 @@
   {
     "id": "longan-honey-lemonade",
     "name": "Longan Honey Lemonade",
+    "description": "Lemonade softened with honey and longan.",
     "group": "Refresher",
     "tint": "#f7dfae",
     "image": "assets/cups/longan-honey-lemonade.webp",
@@ -266,6 +295,7 @@
   {
     "id": "strawberry-lemonade",
     "name": "Strawberry Lemonade",
+    "description": "Lemonade with our homemade strawberry puree.",
     "group": "Refresher",
     "tint": "#f6a9a8",
     "image": "assets/cups/strawberry-lemonade.webp",
@@ -274,6 +304,7 @@
   {
     "id": "just-lemonade",
     "name": "Just Lemonade",
+    "description": "Just lemonade. Sharp, sweet and simple.",
     "group": "Refresher",
     "tint": "#f7ea9c",
     "image": "assets/cups/just-lemonade.webp",
@@ -282,6 +313,7 @@
   {
     "id": "sparkling-orange",
     "name": "Sparkling Orange",
+    "description": "Orange with a lively fizz.",
     "group": "Refresher",
     "tint": "#fbc583",
     "image": "assets/cups/sparkling-orange.webp"
@@ -289,6 +321,7 @@
   {
     "id": "orange-yakult",
     "name": "Orange Yakult",
+    "description": "Orange and Yakult, tangy, creamy and a little nostalgic.",
     "group": "Refresher",
     "tint": "#f9d6a0",
     "image": "assets/cups/orange-yakult.webp",
@@ -297,6 +330,7 @@
   {
     "id": "sparkling-water",
     "name": "Sparkling Water",
+    "description": "Cold bubbles, nothing else.",
     "group": "Refresher",
     "tint": "#cfe0e4",
     "image": "assets/cups/sparkling-water.webp"
@@ -304,6 +338,7 @@
   {
     "id": "drinking-water",
     "name": "Drinking Water",
+    "description": "Plain, simple and always a good idea.",
     "group": "Refresher",
     "tint": "#d3e2e9",
     "image": "assets/cups/drinking-water.webp"

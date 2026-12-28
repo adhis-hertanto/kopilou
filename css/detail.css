@@ -6,26 +6,22 @@
 #detail canvas{position:absolute;pointer-events:none}
 #stage .body{animation:land .5s cubic-bezier(.2,.8,.3,1.1)}
 @keyframes land{from{transform:translateY(-40px);opacity:0}}
-#step{position:absolute;right:22px;bottom:22px;display:flex;gap:8px}
-#step button{display:grid;place-items:center;width:var(--button);height:var(--button);border:1px solid #38313080;border-radius:var(--corner);background:#fff9}
-#step button:hover{background:#fff}
-#dlist{position:fixed;left:75%;bottom:22px;transform:translateX(-50%);z-index:11}
+#step{position:absolute;left:22px;bottom:22px;display:flex;gap:8px}
+#dlist{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:11}
 
 #side{padding:0 36px 96px}
-#info{min-height:100vh;min-height:100dvh;padding:84px 0 96px;display:grid;grid-template:auto 1fr / minmax(0,1.35fr) minmax(0,1fr);gap:32px 40px}
-#head{grid-column:1/-1}
+#info{min-height:100vh;min-height:100dvh;padding:84px 0 96px;display:grid;grid-template-rows:auto 1fr;gap:40px}
 #info h2{font-size:clamp(44px,6.4vw,108px);line-height:.95;font-weight:700;letter-spacing:-.03em;text-wrap:balance;margin-left:-.04em}
 #info .note{margin-top:24px}
-#info .note:empty{display:none}
+#info .about{margin-top:24px;max-width:24em;font-size:clamp(19px,1.700vw,26px);line-height:1.35;text-wrap:pretty}
+#info :is(.about,.note):empty{display:none}
 .badge{display:inline-block;background:var(--ink);color:#fff;border-radius:var(--corner);padding:3px 10px 4px;font-size:15px}
-#facts{align-self:end}
+#facts{align-self:end;max-width:560px}
 #facts h3,#related h3{font-size:26px;font-weight:400;line-height:1.15;letter-spacing:-.01em}
 #facts dl{margin:14px 0 0;font-size:15px}
 #facts dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:9px 0;border-bottom:1px solid #38313066}
 #facts dt{color:#383130cc}
 #facts dd{margin:0}
-#closeup{position:relative;align-self:end;aspect-ratio:3/4;overflow:hidden;background:color-mix(in srgb,var(--tint) 45%,#fff)}
-#closeup canvas{inset:0;width:100%;height:100%}
 
 #related h3{font-size:34px;margin-bottom:24px}
 #related ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
@@ -36,7 +32,6 @@
 #related a:hover .card{background:#fff5}
 #related a:hover .card canvas{transform:scale(1.08)}
 
-@media(max-width:1180px){#info{grid-template-columns:minmax(0,1fr)}#closeup{display:none}}
 @media(max-width:900px){
   #detail .in{grid-template-columns:minmax(0,1fr)}
   #dlogo{position:absolute}
@@ -45,6 +40,6 @@
   #info{min-height:0;padding:28px 0 56px}
   #related h3{font-size:28px;margin-bottom:16px}
   #related ul{gap:18px 12px}
-  #step{right:14px;bottom:14px}
-  #dlist{left:50%;bottom:14px}
+  #step{left:auto;right:14px;bottom:14px}
+  #dlist{bottom:14px}
 }
