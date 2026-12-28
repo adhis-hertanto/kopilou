@@ -41,30 +41,48 @@ const newCanvas = (width, height) => Object.assign(document.createElement('canva
 const SHADOW = { width: 460, height: 200, x: 110, y: 150 };
 function castShadow(drink, img) {
   const p = shape(drink), s = 200 / p.unit, { width, height, x: fx, y: fy } = SHADOW;
-  const sharp = newCanvas(width, height), a = sharp.getContext('2d');
+  const shade = newCanvas(width, height), a = shade.getContext('2d', { willReadFrequently: true });
   a.setTransform(1, 0, -.82, .42, fx, fy - p.base * 34);   // light comes from the front left, so it falls back and right
   a.drawImage(img, p.x, p.y, p.w, p.h, -p.foot * s, -p.h * s * .97, p.w * s, p.h * s);
   a.setTransform(1, 0, 0, 1, 0, 0);
   a.beginPath();
   a.ellipse(fx + 5, fy - p.base * 60, p.base * 102, p.base * 66, 0, 0, 7);
   a.fill();
+
+  // Blurred by hand, because Safari has no blur for canvases. This way it looks the same everywhere.
+  const pixels = a.getImageData(0, 0, width, height);
+  soften(pixels);
+  a.putImageData(pixels, 0, 0);
+
   a.globalCompositeOperation = 'source-in';
   const fade = a.createLinearGradient(fx, fy, fx + 200, fy - 70);
   fade.addColorStop(0, 'rgba(62,46,38,.6)');
   fade.addColorStop(1, 'rgba(62,46,38,.12)');
   a.fillStyle = fade;
   a.fillRect(0, 0, width, height);
+  return shade;
+}
 
-  const soft = newCanvas(width, height), b = soft.getContext('2d');
-  if ('filter' in b) {
-    b.filter = 'blur(6px)';
-    b.drawImage(sharp, 0, 0);
-  } else {                                                 // Safari: shrink and stretch instead of blur
-    const small = newCanvas(58, 25);
-    small.getContext('2d').drawImage(sharp, 0, 0, 58, 25);
-    b.drawImage(small, 0, 0, width, height);
+// Three box blurs in a row come very close to a 6px Gaussian blur. Only the alpha matters here.
+function soften({ data, width, height }) {
+  let from = new Float32Array(width * height), to = new Float32Array(width * height);
+  for (let i = 0; i < from.length; i++) from[i] = data[i * 4 + 3];
+  const pass = (lines, length, line, next, radius) => {
+    for (let l = 0; l < lines; l++) {
+      let sum = 0;
+      for (let i = -radius; i < length; i++) {
+        if (i + radius < length) sum += from[l * line + (i + radius) * next];
+        if (i - radius - 1 >= 0) sum -= from[l * line + (i - radius - 1) * next];
+        if (i >= 0) to[l * line + i * next] = sum / (radius * 2 + 1);
+      }
+    }
+    [from, to] = [to, from];
+  };
+  for (const radius of [5, 6, 6]) {
+    pass(height, width, width, 1, radius);
+    pass(width, height, 1, width, radius);
   }
-  return soft;
+  for (let i = 0; i < from.length; i++) data[i * 4 + 3] = from[i] + .5;
 }
 
 // Paints a loaded picture and its shadow into el, standing on el's (0,0).
