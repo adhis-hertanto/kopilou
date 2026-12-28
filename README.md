@@ -1,6 +1,6 @@
 # Kopilou
 
-The website for Kopilou, a coffee shop in Malaysia. Every drink stands on an endless floor. Drag, scroll or use the arrow keys to wander, and pick a cup to see how it is served.
+The website for Kopilou, a coffee shop in Malaysia. Every drink stands on an endless floor. Drag, scroll or use the arrow keys to wander, zoom with the buttons, and pick a cup to see how it is served.
 
 Live preview: https://adhis-hertanto.github.io/kopilou/
 
@@ -29,7 +29,7 @@ Drinks live in `data/drinks.json`. No JavaScript needs to change.
 | `image` | yes | Path to the picture |
 | `badge` | no | For example `Top seller` |
 | `size` | no | For cups that are really smaller than the standard one. Espresso is `0.78`. |
-| `served` | no | The "Served" line |
+| `served` | no | The "Served" line on the drink's page |
 | `madeWith` | no | The "Made with" line, used by refreshers |
 | `extras` | no | List of extras. The menu's Extras section collects them from all drinks. |
 
@@ -73,12 +73,14 @@ Only `index.html`, `css`, `js`, `data` and `assets` are published.
 
 ## Where things are
 
-- `js/floor.js`: the floor, its cups and hover
+- `js/floor.js`: the floor, its cups, zoom and hover
+- `js/cursor.js`: the custom cursor for a mouse
 - `js/input.js`: drag, wheel and arrow keys
+- `js/scroll.js`: how fast and how softly the wheel scrolls
 - `js/images.js`: loading, shadows and painting
 - `js/router.js`: links, focus and keys in dialogs
-- `js/detail.js`, `js/menu.js`: the drink page and the menu
-- `js/main.js`: starts everything and runs the dock
+- `js/detail.js`, `js/menu.js`: the drink page with its related drinks, and the menu
+- `js/main.js`: starts everything and runs the dock and zoom buttons
 - `css/tokens.css`: colours, shared shapes and the font
 
 The font is Jost, under the SIL Open Font License in `assets/fonts/OFL.txt`.

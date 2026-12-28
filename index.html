@@ -26,54 +26,68 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/floor.css">
+<link rel="stylesheet" href="css/cursor.css">
 <link rel="stylesheet" href="css/dock.css">
 <link rel="stylesheet" href="css/detail.css">
 <link rel="stylesheet" href="css/menu.css">
 <link rel="modulepreload" href="js/floor.js">
+<link rel="modulepreload" href="js/cursor.js">
 <link rel="modulepreload" href="js/input.js">
 <link rel="modulepreload" href="js/images.js">
 <link rel="modulepreload" href="js/router.js">
+<link rel="modulepreload" href="js/scroll.js">
 <link rel="modulepreload" href="js/detail.js">
 <link rel="modulepreload" href="js/menu.js">
 <script type="module" src="js/main.js"></script>
-<noscript><style>body{overflow:auto}#dock,#floor,#hint,#load{display:none}.plain{max-width:640px;margin:auto;padding:40px 20px}.plain h2{margin-top:28px}.plain ul{padding-left:20px}</style></noscript>
+<noscript><style>body{overflow:auto}.logo,#dock,#view,#floor,#load{display:none}.plain{max-width:640px;margin:auto;padding:40px 20px}.plain h2{margin-top:28px}.plain ul{padding-left:20px}</style></noscript>
 </head>
 <body>
 <h1 class="sr-only">Kopilou</h1>
-<p id="hint">Drag or scroll to look around</p>
 <p id="load" role="status">Setting the drinks down…</p>
 
-<!-- The dock comes before the floor, because tabbing through an endless floor never ends. -->
+<!-- The controls come before the floor, because tabbing through an endless floor never ends. -->
+<button class="logo" id="logo" aria-label="Kopilou, back to the start"><img src="assets/logo.svg" width="1420" height="462" alt="" draggable="false"></button>
 <nav id="dock" aria-label="Main">
-  <div class="pill">
-    <button id="logo" aria-label="Kopilou, back to the start"><img src="assets/logo.svg" width="1420" height="462" alt="" draggable="false"></button>
-    <button id="list" aria-label="Open the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-  <div class="pill">
-    <button id="filter" aria-expanded="false" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.600"/><circle cx="9" cy="17" r="2.600"/></svg><span>Filter</span></button>
+  <button class="split dark" id="list" aria-label="Open the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>menu</span></button>
+  <div id="picker">
+    <button class="split" id="filter" aria-expanded="false" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/><g fill="currentColor"><circle cx="9" cy="5" r="2.200"/><circle cx="16" cy="12" r="2.200"/><circle cx="9" cy="19" r="2.200"/></g></svg><span>filter</span></button>
     <div id="filters" role="group" aria-label="Filter drinks" hidden></div>
   </div>
 </nav>
+<div id="view">
+  <p id="hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to explore</p>
+  <button class="zoom" id="out" aria-label="Zoom out"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+  <button class="zoom" id="in" aria-label="Zoom in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+</div>
 
 <main id="floor" tabindex="-1" aria-label="Drinks floor. Use the arrow keys to move around."></main>
-<div id="cursor" aria-hidden="true"><span></span></div>
+<div id="cursor" aria-hidden="true"><span class="box"><span class="label"></span></span></div>
 
 <section id="detail" role="dialog" aria-modal="true" aria-labelledby="dname" hidden>
-  <button class="round close" id="dclose">Close</button>
+  <button class="solid close" id="dclose">Close</button>
+  <button class="logo" id="dlogo" aria-label="Kopilou, back to the start"><img src="assets/logo.svg" width="1420" height="462" alt="" draggable="false"></button>
   <div class="in">
-    <div id="stage"></div>
-    <div id="info">
-      <p class="grp"></p>
-      <h2 id="dname" aria-live="polite"></h2>
-      <p class="note"></p>
-      <ul></ul>
-      <div id="step"><button class="round" id="prev">Previous</button><button class="round" id="next">Next drink</button></div>
+    <div id="hero">
+      <div id="stage"></div>
+      <div id="step">
+        <button id="prev" aria-label="Previous drink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M7 7l-5 5 5 5"/></svg></button>
+        <button id="next" aria-label="Next drink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M17 7l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <div id="side">
+      <div id="info">
+        <div id="head"><h2 id="dname" aria-live="polite"></h2><p class="note"></p></div>
+        <div id="facts"><h3>Details</h3><dl></dl></div>
+        <div id="closeup" aria-hidden="true"></div>
+      </div>
+      <div id="related"><h3></h3><ul></ul></div>
     </div>
   </div>
+  <button class="split dark" id="dlist" aria-label="Open the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>menu</span></button>
 </section>
 
 <section id="menu" role="dialog" aria-modal="true" aria-labelledby="mname" hidden>
-  <button class="round close" id="mclose">Close</button>
+  <button class="solid close" id="mclose">Close</button>
   <div class="in"><h2 id="mname">Menu</h2><div id="cols"></div></div>
 </section>
 
