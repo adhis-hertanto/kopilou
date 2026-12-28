@@ -1,5 +1,6 @@
-#dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:8px}
-#picker{position:relative}
+/* The menu button is the exact centre, as on the drink page. The filter hangs beside it. */
+#dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6}
+#picker{position:absolute;left:calc(100% + 8px);bottom:0}
 #filters{position:absolute;left:0;bottom:calc(100% + 8px);min-width:170px;padding:4px;display:grid;background:var(--card);border:1px solid #38313080;border-radius:var(--corner)}
 #filters button{height:calc(var(--button) - 4px);padding:0 12px;border-radius:2px;text-align:left;white-space:nowrap;font-size:15px}
 #filters button:hover{background:var(--card-hover)}
@@ -9,12 +10,17 @@
 #view{position:fixed;right:22px;bottom:22px;z-index:6;display:flex;align-items:center;gap:8px;pointer-events:none}
 #hint{display:flex;align-items:center;gap:8px;margin-right:8px;padding:4px 10px 5px;border-radius:var(--corner);background:var(--floor);font-size:15px;white-space:nowrap}
 #hint .ico{width:16px;height:16px}
-.zoom{display:grid;place-items:center;width:var(--button);height:var(--button);border:1px solid #38313080;border-radius:50%;background:var(--floor);pointer-events:auto}
-.zoom:hover{background:var(--card)}
-.zoom[aria-disabled=true]{color:#38313066;border-color:#38313040;background:var(--floor);cursor:default}
+.zoom{border-radius:50%;pointer-events:auto}
+.zoom[aria-disabled=true]{opacity:.35;background:none;color:var(--stroke);cursor:default}
 
-@media(max-width:900px){
-  #dock{left:14px;bottom:14px;transform:none}
+@media(max-width:1100px){
+  #dock{bottom:14px}
   #view{right:14px;bottom:14px;flex-direction:column-reverse}
   #hint{position:fixed;right:14px;top:14px;margin:0;font-size:14px}
+}
+/* Phones: only the filter's icon fits beside the menu. It is filled while a filter is on. */
+@media(max-width:600px){
+  #filter span{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%)}
+  #filter.active .ico{background:var(--stroke);color:#fff}
+  #filters{left:auto;right:0}
 }

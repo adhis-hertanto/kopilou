@@ -1,8 +1,8 @@
 // The page for one drink: the cup on one half, facts and related drinks on the other.
-import { density, load, paint, paintCloseup, shape } from './images.js';
+import { density, load, paint, shape } from './images.js';
 
 const $ = s => document.querySelector(s);
-const page = $('#detail'), stage = $('#stage'), closeup = $('#closeup'), note = $('#info .note');
+const page = $('#detail'), stage = $('#stage'), note = $('#info .note');
 
 let current = null, picture = null;
 let cards = [];                       // { drink, box, picture }
@@ -56,9 +56,9 @@ export async function show(drink, related, neighbours) {
   picture = null;
   nearView.disconnect();
   stage.replaceChildren();
-  closeup.replaceChildren();
   page.style.setProperty('--tint', drink.tint);
   $('#dname').textContent = drink.name;
+  $('#info .about').textContent = drink.description || '';
   note.replaceChildren(...(drink.badge ? [make('span', drink.badge, 'badge')] : []));
   $('#facts dl').replaceChildren(...facts(drink));
   showRelated(drink, related);
@@ -68,7 +68,6 @@ export async function show(drink, related, neighbours) {
     const loaded = await load(drink);
     if (current !== drink) return;
     picture = loaded;
-    paintCloseup(closeup, drink, picture);
     drawStage();
     neighbours.forEach(d => load(d).catch(() => {}));      // ready for previous and next
   } catch {

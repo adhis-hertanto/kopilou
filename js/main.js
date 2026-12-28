@@ -24,6 +24,7 @@ function showFilters(open) {
 function choose(group) {
   floor.setFilter(group);
   filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.group === group));
+  filter.classList.toggle('active', !!group);
   filter.querySelector('span').textContent = group || 'filter';
 }
 

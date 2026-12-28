@@ -27,6 +27,7 @@ Drinks live in `data/drinks.json`. No JavaScript needs to change.
 | `group` | yes | The category. A new group appears in the filter and the menu by itself. Groups follow the order of the file. |
 | `tint` | yes | Background colour of the drink's page |
 | `image` | yes | Path to the picture |
+| `description` | no | One short sentence, shown under the name on the drink's page |
 | `badge` | no | For example `Top seller` |
 | `size` | no | For cups that are really smaller than the standard one. Espresso is `0.78`. |
 | `served` | no | The "Served" line on the drink's page |
@@ -83,4 +84,4 @@ Only `index.html`, `css`, `js`, `data` and `assets` are published.
 - `js/main.js`: starts everything and runs the dock and zoom buttons
 - `css/tokens.css`: colours, shared shapes and the font
 
-The font is Jost, under the SIL Open Font License in `assets/fonts/OFL.txt`.
+The font is Lato, under the SIL Open Font License in `assets/fonts/OFL.txt`.

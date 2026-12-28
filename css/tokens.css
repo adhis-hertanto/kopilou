@@ -1,12 +1,15 @@
-@font-face{font-family:Jost;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-400.woff2) format("woff2")}
-@font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-500.woff2) format("woff2")}
-@font-face{font-family:Jost;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-700.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/lato-400.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/lato-700.woff2) format("woff2")}
 
 :root{
   color-scheme:light;
   --floor:#ddd5cb;
   --ink:#383130;
-  --ink-deep:#1f1c1d;
+  --stroke:#000;                      /* outline, icon and text of every button except the menu */
+  --glass:#000000bd;                    /* black glass: the menu button and the cursor */
+  --glass-hover:#000000e0;
+  --glass-blur:blur(14px) saturate(1.6);
+  --glass-edge:inset 0 0 0 1px #ffffff2e;
   --card:#fafafa;
   --card-hover:#e6e4e4;
   --round:99px;
