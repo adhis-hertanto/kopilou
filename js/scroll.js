@@ -10,7 +10,8 @@ export const ease = (ms, soft = EASE) => calm.matches ? 1 : 1 - Math.exp(-ms / s
 
 export const lines = e => e.deltaMode ? 32 : 1;
 
-export function soften(page) {
+// `area` is where the wheel is listened to, `page` is what scrolls.
+export function soften(page, area = page) {
   let at = 0, target = 0, before = 0, frameId = 0;
 
   function frame(now) {
@@ -23,7 +24,7 @@ export function soften(page) {
     if (at !== target) frameId = requestAnimationFrame(frame);
   }
 
-  page.addEventListener('wheel', e => {
+  area.addEventListener('wheel', e => {
     if (e.ctrlKey || calm.matches || !e.deltaY) return;
     e.preventDefault();
     if (!frameId || Math.abs(page.scrollTop - at) > 2) at = target = page.scrollTop;

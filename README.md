@@ -74,13 +74,13 @@ Only `index.html`, `css`, `js`, `data` and `assets` are published.
 
 ## Where things are
 
-- `js/floor.js`: the floor, its cups, zoom and hover
+- `js/floor.js`: the floor, its cups, zoom and hover, and clearing it for one drink
 - `js/cursor.js`: the custom cursor for a mouse
 - `js/input.js`: drag, wheel and arrow keys
 - `js/scroll.js`: how fast and how softly the wheel scrolls
 - `js/images.js`: loading, shadows and painting
 - `js/router.js`: links, focus and keys in dialogs
-- `js/detail.js`, `js/menu.js`: the drink page with its related drinks, and the menu
+- `js/detail.js`, `js/menu.js`: the drink page with its opening and closing motion, and the menu
 - `js/main.js`: starts everything and runs the dock and zoom buttons
 - `css/tokens.css`: colours, shared shapes and the font
 

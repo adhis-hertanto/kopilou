@@ -1,11 +1,16 @@
 #floor{position:fixed;inset:0;overflow:hidden;overflow:clip;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--floor);outline:0}
 .cup{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .cup canvas{position:absolute;pointer-events:none}
-.cup.arrived canvas{animation:in .35s}
+/* A cup and its shadow grow together from the spot where the cup stands */
+.cup.arrived canvas{animation:grow 1s cubic-bezier(.3,.75,.2,1) var(--d,0ms) backwards}
+@keyframes grow{from{transform:scale(0)}}
 .cup canvas{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .cup button{position:absolute;clip-path:polygon(4% 20%,18% 5%,50% 0,82% 5%,96% 20%,82% 92%,64% 100%,36% 100%,18% 92%)}
 .cup button:focus-visible{clip-path:none;border-radius:24px}
 .cup.on canvas{transform:scale(1.14)}
+/* A drink is open: every cup has shrunk to nothing */
+#floor .cup.ripple canvas{transition:transform .5s cubic-bezier(.5,0,.2,1) var(--d,0ms)}
+#floor.cleared .cup canvas{transform:scale(0)}
 .cup:has(:focus-visible) .tag,.cup.missing .tag{opacity:1}
 .tag{position:absolute;top:10px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:calc(14px/var(--z,1));line-height:1.2;opacity:0;pointer-events:none}
 
