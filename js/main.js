@@ -74,7 +74,8 @@ try {
   const groups = [...new Set(drinks.map(d => d.group))];
 
   cursor.start();
-  ['#detail', '#menu'].forEach(page => soften($(page)));
+  soften($('#scroll'), $('#detail'));
+  soften($('#menu'));
   startDock(groups);
   startZoom();
   menu.start(drinks, groups, site, router.open);

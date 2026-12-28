@@ -18,8 +18,9 @@ export const still = () => Object.assign(camera, { vx: 0, vy: 0, restX: 0, restY
 export const pointer = { x: -1, y: -1, over: false, held: false, moved: false };
 
 let drinks = [], mixed = [], shown = [], step = 1, pick = () => {};
-let hover = null, frameId = 0, before = 0, moving = false, zoom = ZOOMS.indexOf(1), target = 1;
+let hover = null, quiet = false, frameId = 0, before = 0, moving = false, zoom = ZOOMS.indexOf(1), target = 1;
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let picked = null, away = null;       // the cup that was clicked, and the one that has left the floor
 const cells = new Map();              // "column,row" to { el, drink, x, y, dressed }
 
 const mod = (a, n) => ((a % n) + n) % n;
@@ -92,7 +93,7 @@ const spot = (c, r) => ({
   y: (r + (mod(c, 2) ? .5 : 0)) * ROW + (hash(r + 71, c) - .5) * 54,
 });
 
-function addCell(c, r, key) {
+function addCell(c, r, key, reveal) {
   const drink = shown[mod(r + c * step, shown.length)], at = spot(c, r), box = place(drink, CUP);
   const el = document.createElement('div'), button = document.createElement('button'), tag = document.createElement('span');
   el.className = 'cup';
@@ -102,12 +103,16 @@ function addCell(c, r, key) {
   tag.textContent = drink.name;
   el.append(button, tag);
 
-  const cell = { el, drink, ...at, dressed: false };
+  const cell = { el, drink, ...at, reveal, dressed: false };
   button.cell = cell;
   // A drag never counts as a click. Keyboard clicks have no detail, and always count.
-  button.addEventListener('click', e => { if (!pointer.moved || !e.detail) pick(drink.id); });
+  button.addEventListener('click', e => {
+    if (pointer.moved && e.detail) return;
+    picked = cell;
+    pick(drink.id);
+  });
   button.addEventListener('focus', () => {
-    if (!button.matches(':focus-visible')) return;
+    if (quiet || !button.matches(':focus-visible')) return;
     Object.assign(still(), { x: at.x, y: at.y - CUP / 2 });
     wake();
   });
@@ -125,13 +130,13 @@ function removeCell(cell, key) {
 }
 
 function draw() {
-  const W = innerWidth, H = innerHeight, z = camera.scale, hw = W / 2 / z, hh = H / 2 / z, keep = new Set();
+  const W = innerWidth, H = innerHeight, z = camera.scale, hw = W / 2 / z, hh = H / 2 / z, keep = new Set(), filling = !cells.size;
   const c0 = Math.floor((camera.x - hw) / COL) - 1, c1 = Math.ceil((camera.x + hw) / COL) + 1;
   const r0 = Math.floor((camera.y - hh) / ROW) - 1, r1 = Math.ceil((camera.y + hh) / ROW) + 1;
   for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
     const key = `${c},${r}`;
     keep.add(key);
-    if (!cells.has(key)) addCell(c, r, key);
+    if (!cells.has(key)) addCell(c, r, key, filling);
     const o = cells.get(key);
     o.el.style.transform = `translate3d(${W / 2 + (o.x - camera.x) * z}px,${H / 2 + (o.y - camera.y) * z}px,0) scale(${z})`;
     o.el.style.zIndex = Math.round(o.y - r0 * ROW + ROW * 2);
@@ -147,6 +152,12 @@ const failures = new Map();
 function dress(cell) {
   if (cell.dressed) return;
   cell.dressed = true;
+  // Grows from nothing when the floor fills up, or when a picture arrives late for a cup in view.
+  if (!cleared() && (cell.reveal || onScreen(cell))) {
+    ripple(cell, camera.x, camera.y + CUP / 2, 500);
+    cell.el.classList.add('arrived');
+    setTimeout(() => cell.el.classList.remove('arrived'), 1600);
+  }
   paint(cell.el, cell.drink, loaded.get(cell.drink), CUP, density() * (innerWidth < 700 ? 1 : 1.15));
 }
 
@@ -170,7 +181,6 @@ function feed() {
       notice.hidden = true;
       cells.forEach(cell => {
         if (cell.drink !== drink) return;
-        cell.el.classList.add('arrived');
         dress(cell);
       });
     }, () => {
@@ -184,6 +194,107 @@ function feed() {
       if (!busy.size && !loaded.size) notice.textContent = 'The drink pictures could not be loaded. Refresh to try again.';
     });
   }
+}
+
+/* ---------- Clearing the floor for one drink, and filling it again ---------- */
+const cleared = () => floor.classList.contains('cleared');
+
+function onScreen({ x, y }) {
+  const z = camera.scale, left = innerWidth / 2 + (x - camera.x) * z, middle = innerHeight / 2 + (y - CUP / 2 - camera.y) * z;
+  return left > 0 && left < innerWidth && middle > 0 && middle < innerHeight;
+}
+
+// Cups further from (x,y) start a little later, so the change spreads over the floor.
+function ripple(cell, x, y, longest = 280) {
+  cell.el.style.setProperty('--d', `${Math.min(1, Math.hypot(cell.x - x, cell.y - y) / 1200) * longest | 0}ms`);
+}
+
+function ripples(centre) {
+  cells.forEach(cell => {
+    ripple(cell, centre?.x ?? camera.x, centre?.y ?? camera.y);
+    cell.el.classList.remove('arrived');
+    cell.el.classList.add('ripple');
+  });
+  floor.offsetWidth;                                       // the start of the transition has to be known before it changes
+}
+
+function near(drink) {
+  let best = null, least = Infinity;
+  for (const cell of cells.values()) {
+    if (cell.drink !== drink || !onScreen(cell)) continue;
+    const distance = Math.hypot(cell.x - camera.x, cell.y - CUP / 2 - camera.y);
+    if (distance < least) { least = distance; best = cell; }
+  }
+  return best;
+}
+
+// Moves the empty floor to the closest place where this drink stands.
+function summon(drink) {
+  const i = shown.indexOf(drink), n = shown.length;
+  if (i < 0) return null;
+  const c0 = Math.round(camera.x / COL), r0 = Math.round(camera.y / ROW);
+  let best = null, least = Infinity;
+  for (let c = c0 - 6; c <= c0 + 6; c++) for (let r = r0 - n; r <= r0 + n; r++) {
+    if (mod(r + c * step, n) !== i) continue;
+    const at = spot(c, r), distance = Math.hypot(at.x - camera.x, at.y - camera.y);
+    if (distance < least) { least = distance; best = { ...at, key: `${c},${r}` }; }
+  }
+  Object.assign(still(), { x: best.x, y: best.y - CUP / 2 });
+  draw();
+  return cells.get(best.key);
+}
+
+// Where a cup stands on the screen, and how tall the standard cup is there.
+function standing(cell) {
+  const { x, y } = cell.el.getBoundingClientRect(), body = cell.el.querySelector('.body');
+  const grown = body && !cleared() ? new DOMMatrix(getComputedStyle(body).transform).a : 1;
+  return { x, y, height: CUP * camera.scale * grown };
+}
+
+function lift(cell) {
+  if (away) away.el.style.visibility = '';
+  away = cell;
+  if (away) away.el.style.visibility = 'hidden';
+}
+
+// All cups shrink to nothing. Returns where the opened drink stood, if it was in view.
+export function clear(drink) {
+  still();
+  const cell = picked?.drink === drink && picked.el.isConnected && onScreen(picked) ? picked : near(drink);
+  const from = cell?.dressed && !cleared() ? standing(cell) : null;
+  picked = null;
+  setHover(null);
+  ripples(cell);
+  floor.classList.add('cleared');
+  lift(from && cell);
+  return from;
+}
+
+// All cups grow back. Returns where the drink has to land, and what to call once it is there.
+export function refill(drink) {
+  draw();
+  const cell = away?.drink === drink && away.el.isConnected && onScreen(away) ? away : near(drink) || summon(drink);
+  lift(cell);
+  if (cell) load(drink).then(picture => { loaded.set(drink, picture); dress(cell); }, () => {});
+  const to = cell && standing(cell);
+  ripples(cell);
+  floor.classList.remove('cleared');
+  wake();
+  return cell && { to, done: () => { settle(); return cell.el.querySelector('button'); } };
+}
+
+// Puts everything back at once.
+export function settle() {
+  floor.classList.remove('cleared');
+  lift(null);
+  cells.forEach(cell => cell.el.classList.remove('ripple'));
+}
+
+// Gives focus without the floor moving to that cup.
+export function quietly(el) {
+  quiet = true;
+  el.focus({ preventScroll: true });
+  quiet = false;
 }
 
 /* ---------- Hover ---------- */

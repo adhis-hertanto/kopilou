@@ -1,10 +1,13 @@
-// The page for one drink: the cup on one half, facts and related drinks on the other.
+// The page for one drink. The cup flies out of the floor to one half, then a card appears on the other.
+import { clear, refill } from './floor.js';
 import { density, load, paint, shape } from './images.js';
 
 const $ = s => document.querySelector(s);
-const page = $('#detail'), stage = $('#stage'), note = $('#info .note');
+const page = $('#detail'), panel = $('#panel'), scroll = $('#scroll'), stage = $('#stage'), note = $('#info .note');
 
-let current = null, picture = null;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+let current = null, picture = null, hero = null, run = 0;
 let cards = [];                       // { drink, box, picture }
 
 const make = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -49,30 +52,103 @@ const nearView = new IntersectionObserver(entries => entries.forEach(({ isInters
   nearView.unobserve(target);
   const card = cards.find(c => c.box === target);
   if (card) load(card.drink).then(loaded => { card.picture = loaded; drawCard(card); }, () => {});
-}), { root: page, rootMargin: '300px' });
+}), { root: scroll, rootMargin: '300px' });
 
-export async function show(drink, related, neighbours) {
-  current = drink;
-  picture = null;
-  nearView.disconnect();
-  stage.replaceChildren();
+/* ---------- Motion ---------- */
+const OUT = 'cubic-bezier(.2,.8,.2,1)', FLY = 'cubic-bezier(.7,0,.2,1)', NONE = 'scale(0)';
+let playing = [];
+
+// Resolves when the animation is over, or at once with reduced motion.
+function play(el, frames, options) {
+  if (calm.matches) return Promise.resolve();
+  const animation = el.animate(frames, { easing: OUT, fill: 'backwards', ...options });
+  playing.push(animation);
+  return animation.finished.catch(() => {});
+}
+
+function stop() {
+  playing.forEach(animation => animation.cancel());
+  playing = [];
+}
+
+// The transform that puts the large cup exactly over a cup on the floor.
+function over({ x, y, height }) {
+  const box = stage.getBoundingClientRect();
+  return `translate(${x - box.x - hero.x}px,${y - box.y - hero.y}px) scale(${height / hero.size})`;
+}
+
+function rise(delay) {
+  const lines = [$('#dname'), $('#info .about'), note, $('#facts'), $('#related')];
+  lines.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: delay + i * 80 }));
+}
+
+/* ---------- Opening, changing and closing ---------- */
+function write(drink, related) {
   page.style.setProperty('--tint', drink.tint);
   $('#dname').textContent = drink.name;
   $('#info .about').textContent = drink.description || '';
   note.replaceChildren(...(drink.badge ? [make('span', drink.badge, 'badge')] : []));
   $('#facts dl').replaceChildren(...facts(drink));
+  nearView.disconnect();
   showRelated(drink, related);
-  page.scrollTop = 0;
+  scroll.scrollTop = 0;
+}
+
+// `swap` is true when another drink's page was already open.
+export async function show(drink, related, neighbours, swap) {
+  const id = ++run;
+  stop();
+  const old = swap && hero?.at;
+  const from = swap ? null : clear(drink);
+  current = drink;
+  picture = hero = null;
+  write(drink, related);
+
+  if (old) {
+    old.className = 'leaving';
+    play(old, [{ transform: 'none' }, { transform: NONE }], { duration: 300, easing: FLY, fill: 'forwards' }).then(() => old.remove());
+  } else stage.replaceChildren();
+  if (!swap) {
+    const wait = from ? 850 : 350;
+    play(panel, [{ opacity: 0, transform: 'translateY(48px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: wait });
+    play($('#step'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: wait });
+    rise(wait + 250);
+  } else rise(80);
 
   try {
     const loaded = await load(drink);
-    if (current !== drink) return;
+    if (id !== run) return;
     picture = loaded;
     drawStage();
+    if (from) play(hero.at, [{ transform: over(from) }, { transform: 'none' }], { duration: 850, delay: 220, easing: FLY });
+    else play(hero.at, [{ transform: NONE }, { transform: 'none' }], { duration: 650, delay: swap ? 180 : 250 });
     neighbours.forEach(d => load(d).catch(() => {}));      // ready for previous and next
   } catch {
     console.warn('No picture for', drink.id);
   }
+}
+
+// The card goes, the cup flies back to its place and the others grow around it.
+// Resolves to the button of that cup, or to undefined when something else was opened meanwhile.
+export async function close() {
+  const id = ++run, at = hero?.at;
+  const now = at && getComputedStyle(at).transform, seen = getComputedStyle(panel).opacity;
+  stop();
+  const gone = { duration: 260, fill: 'forwards' };
+  play(panel, [{ opacity: seen, transform: 'none' }, { opacity: 0, transform: 'translateY(32px)' }], gone);
+  play($('#step'), [{ opacity: seen }, { opacity: 0 }], gone);
+  const landing = refill(current);
+  if (at) await play(at, [{ transform: now }, { transform: landing ? over(landing.to) : NONE }], { duration: 800, delay: 60, easing: FLY, fill: 'both' });
+  if (id !== run) return undefined;
+  return landing?.done() || null;
+}
+
+// Empties the page once it is hidden.
+export function leave() {
+  run++;
+  stop();
+  stage.replaceChildren();
+  current = picture = hero = null;
 }
 
 // Puts a cup in el, standing on a point given as a share of the box.
@@ -82,13 +158,14 @@ function stand(el, drink, loaded, size, x, y) {
   at.style.cssText = `position:absolute;left:${x}px;top:${y}px`;
   paint(at, drink, loaded, size, density());
   el.prepend(at);
+  return { at, size, x, y };
 }
 
 function drawStage() {
   const W = stage.clientWidth, H = stage.clientHeight, p = shape(current);
   // As large as the panel allows, with the whole cup in the picture.
   const size = Math.min(W * .86 * p.unit / p.w, H * .9 * p.unit / p.h) * (current.size || 1);
-  stand(stage, current, picture, size, W * .49, H * .5 + size * p.h / p.unit / 2);
+  hero = stand(stage, current, picture, size, W * .49, H * .5 + size * p.h / p.unit / 2);
 }
 
 function drawCard({ box, drink, picture: loaded }) {
@@ -97,7 +174,7 @@ function drawCard({ box, drink, picture: loaded }) {
 }
 
 addEventListener('resize', () => {
-  if (page.hidden) return;
+  if (page.hidden || !current) return;
   if (picture) drawStage();
   cards.filter(c => c.picture).forEach(drawCard);
 });

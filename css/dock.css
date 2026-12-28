@@ -8,15 +8,14 @@
 
 /* Bottom right: the drag label and the zoom buttons */
 #view{position:fixed;right:22px;bottom:22px;z-index:6;display:flex;align-items:center;gap:8px;pointer-events:none}
-#hint{display:flex;align-items:center;gap:8px;margin-right:8px;padding:4px 10px 5px;border-radius:var(--corner);background:var(--floor);font-size:15px;white-space:nowrap}
-#hint .ico{width:16px;height:16px}
+#hint{margin-right:12px;font-size:15px;white-space:nowrap}
 .zoom{border-radius:50%;pointer-events:auto}
 .zoom[aria-disabled=true]{opacity:.35;background:none;color:var(--stroke);cursor:default}
 
 @media(max-width:1100px){
   #dock{bottom:14px}
   #view{right:14px;bottom:14px;flex-direction:column-reverse}
-  #hint{position:fixed;right:14px;top:14px;margin:0;font-size:14px}
+  #hint{position:fixed;right:14px;top:19px;margin:0;font-size:14px}
 }
 /* Phones: only the filter's icon fits beside the menu. It is filled while a filter is on. */
 @media(max-width:600px){

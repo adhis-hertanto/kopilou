@@ -1,17 +1,15 @@
-/* Half the page is the cup and stays put. The other half scrolls. */
-#detail{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--tint);animation:in .3s}
-#detail .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#hero{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tint) 35%,#fff),color-mix(in srgb,var(--tint) 80%,#fff))}
-#stage{position:absolute;inset:0}
+/* The cup stands on the stone floor on one half. A card with everything else scrolls on the other. */
+#detail{position:fixed;inset:0;z-index:10;overflow:hidden}
 #detail canvas{position:absolute;pointer-events:none}
-#stage .body{animation:land .5s cubic-bezier(.2,.8,.3,1.1)}
-@keyframes land{from{transform:translateY(-40px);opacity:0}}
+#stage{position:absolute;inset:0 50% 0 0}
 #step{position:absolute;left:22px;bottom:22px;display:flex;gap:8px}
 #dlist{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:11}
-
-#side{padding:0 36px 96px}
-#info{min-height:100vh;min-height:100dvh;padding:84px 0 96px;display:grid;grid-template-rows:auto 1fr;gap:40px}
-#info h2{font-size:clamp(44px,6.4vw,108px);line-height:.95;font-weight:700;letter-spacing:-.03em;text-wrap:balance;margin-left:-.04em}
+#panel{position:absolute;inset:22px 22px 22px 50%;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--tint)}
+#bar{flex:none;display:flex;justify-content:flex-end;padding:16px}
+#bar .close{position:static}
+#scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 32px 88px;scrollbar-width:thin;scrollbar-color:#38313066 transparent}
+#info{min-height:calc(100vh - 116px);min-height:calc(100dvh - 116px);padding:4px 0 88px;display:grid;grid-template-rows:auto 1fr;gap:40px}
+#info h2{font-size:clamp(40px,6vw,104px);line-height:.95;font-weight:700;letter-spacing:-.03em;text-wrap:balance;margin-left:-.04em}
 #info .note{margin-top:24px}
 #info .about{margin-top:24px;max-width:24em;font-size:clamp(19px,1.700vw,26px);line-height:1.35;text-wrap:pretty}
 #info :is(.about,.note):empty{display:none}
@@ -32,14 +30,17 @@
 #related a:hover .card{background:#fff5}
 #related a:hover .card canvas{transform:scale(1.08)}
 
-@media(max-width:900px){
-  #detail .in{grid-template-columns:minmax(0,1fr)}
-  #dlogo{position:absolute}
-  #hero{position:relative;height:62vh;height:62svh}
-  #side{padding:0 20px 90px}
-  #info{min-height:0;padding:28px 0 56px}
+/* While a drink is open its page has its own logo and menu button, in the same places */
+.viewing #logo,.viewing #dock,.viewing #view{visibility:hidden}
+
+@media(max-width:1100px){#dlist{bottom:14px}}
+@media(max-width:900px) and (orientation:portrait){
+  #stage{inset:0 0 56%}
+  #panel{inset:44% 14px 14px}
+  #step{left:auto;right:14px;bottom:calc(56% + 12px)}
+  #bar{padding:12px 12px 4px}
+  #scroll{padding:0 20px 80px}
+  #info{min-height:0;padding:0 0 48px;gap:32px}
   #related h3{font-size:28px;margin-bottom:16px}
   #related ul{gap:18px 12px}
-  #step{left:auto;right:14px;bottom:14px}
-  #dlist{bottom:14px}
 }
