@@ -1,0 +1,18 @@
+#detail{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--tint);animation:in .3s}
+#detail .in{min-height:100%;max-width:1240px;margin:auto;padding:84px 5vw 100px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center}
+#stage{position:relative;height:min(74vh,720px)}
+#stage canvas{position:absolute;pointer-events:none}
+#stage .shade{opacity:.55}
+#stage .body{animation:land .5s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes land{from{transform:translateY(-40px);opacity:0}}
+#info h2{font-size:clamp(38px,5.4vw,76px);line-height:1;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+#info .grp{font-size:18px;margin-bottom:14px}
+#info .note{margin:20px 0 28px}
+#info ul{list-style:none;border-top:1px solid #0003;max-width:440px}
+#info li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #0003}
+#info li b{font-weight:500;text-align:right}
+.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:var(--round);padding:3px 14px 4px;font-size:15px}
+#step{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+#step .round{background:#fff9;color:var(--ink)}
+#step .round:hover{background:#fff}
+@media(max-width:700px){#detail .in{grid-template-columns:minmax(0,1fr);padding:72px 20px 40px;gap:8px;align-content:start}#stage{height:46vh}}
