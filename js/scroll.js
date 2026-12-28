@@ -10,6 +10,8 @@ export const ease = (ms, soft = EASE) => calm.matches ? 1 : 1 - Math.exp(-ms / s
 
 export const lines = e => e.deltaMode ? 32 : 1;
 
+export const scrolls = el => getComputedStyle(el).overflowY === 'auto';
+
 // `area` is where the wheel is listened to, `page` is what scrolls.
 export function soften(page, area = page) {
   let at = 0, target = 0, before = 0, frameId = 0;
@@ -25,7 +27,7 @@ export function soften(page, area = page) {
   }
 
   area.addEventListener('wheel', e => {
-    if (e.ctrlKey || calm.matches || !e.deltaY) return;
+    if (e.ctrlKey || calm.matches || !e.deltaY || !scrolls(page)) return;
     e.preventDefault();
     if (!frameId || Math.abs(page.scrollTop - at) > 2) at = target = page.scrollTop;
     target = Math.max(0, Math.min(page.scrollHeight - page.clientHeight, target + e.deltaY * lines(e) * SPEED));

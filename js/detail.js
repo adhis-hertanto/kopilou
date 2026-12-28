@@ -1,5 +1,6 @@
-// The page for one drink. The cup flies out of the floor to one half, then a card appears on the other.
+// The page for one drink. The cup flies out of the floor to one half, then a panel with the text slides in on the other.
 import { clear, refill } from './floor.js';
+import { scrolls } from './scroll.js';
 import { density, load, paint, shape } from './images.js';
 
 const $ = s => document.querySelector(s);
@@ -47,12 +48,13 @@ function showRelated(drink, related) {
 }
 
 // Card pictures load just before they scroll into view.
-const nearView = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+let nearView = null;
+const watch = root => new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
   if (!isIntersecting) return;
   nearView.unobserve(target);
   const card = cards.find(c => c.box === target);
   if (card) load(card.drink).then(loaded => { card.picture = loaded; drawCard(card); }, () => {});
-}), { root: scroll, rootMargin: '300px' });
+}), { root, rootMargin: '300px' });
 
 /* ---------- Motion ---------- */
 const OUT = 'cubic-bezier(.2,.8,.2,1)', FLY = 'cubic-bezier(.7,0,.2,1)', NONE = 'scale(0)';
@@ -77,6 +79,9 @@ function over({ x, y, height }) {
   return `translate(${x - box.x - hero.x}px,${y - box.y - hero.y}px) scale(${height / hero.size})`;
 }
 
+// Where the panel waits: off the right edge, or below the cup on small screens.
+const aside = () => scrolls(page) ? { opacity: 0, transform: 'translateY(50vh)' } : { opacity: 1, transform: 'translateX(100%)' };
+
 function rise(delay) {
   const lines = [$('#dname'), $('#info .about'), note, $('#facts'), $('#related')];
   lines.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: delay + i * 80 }));
@@ -89,9 +94,10 @@ function write(drink, related) {
   $('#info .about').textContent = drink.description || '';
   note.replaceChildren(...(drink.badge ? [make('span', drink.badge, 'badge')] : []));
   $('#facts dl').replaceChildren(...facts(drink));
-  nearView.disconnect();
+  nearView?.disconnect();
+  nearView = watch(scrolls(scroll) ? scroll : page);      // the panel scrolls, or on phones the whole page
   showRelated(drink, related);
-  scroll.scrollTop = 0;
+  scroll.scrollTop = page.scrollTop = 0;
 }
 
 // `swap` is true when another drink's page was already open.
@@ -110,9 +116,9 @@ export async function show(drink, related, neighbours, swap) {
   } else stage.replaceChildren();
   if (!swap) {
     const wait = from ? 850 : 350;
-    play(panel, [{ opacity: 0, transform: 'translateY(48px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: wait });
+    play(panel, [aside(), { opacity: 1, transform: 'none' }], { duration: 750, delay: wait });
     play($('#step'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: wait });
-    rise(wait + 250);
+    rise(wait + 300);
   } else rise(80);
 
   try {
@@ -128,14 +134,15 @@ export async function show(drink, related, neighbours, swap) {
   }
 }
 
-// The card goes, the cup flies back to its place and the others grow around it.
+// The panel goes, the cup flies back to its place and the others grow around it.
 // Resolves to the button of that cup, or to undefined when something else was opened meanwhile.
 export async function close() {
   const id = ++run, at = hero?.at;
-  const now = at && getComputedStyle(at).transform, seen = getComputedStyle(panel).opacity;
+  const now = at && getComputedStyle(at).transform, seen = getComputedStyle($('#step')).opacity;
+  const { opacity, transform } = getComputedStyle(panel);
   stop();
-  const gone = { duration: 260, fill: 'forwards' };
-  play(panel, [{ opacity: seen, transform: 'none' }, { opacity: 0, transform: 'translateY(32px)' }], gone);
+  const gone = { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' };
+  play(panel, [{ opacity, transform }, aside()], gone);
   play($('#step'), [{ opacity: seen }, { opacity: 0 }], gone);
   const landing = refill(current);
   if (at) await play(at, [{ transform: now }, { transform: landing ? over(landing.to) : NONE }], { duration: 800, delay: 60, easing: FLY, fill: 'both' });

@@ -75,6 +75,7 @@ try {
 
   cursor.start();
   soften($('#scroll'), $('#detail'));
+  soften($('#detail'));                                    // on small screens the whole page scrolls
   soften($('#menu'));
   startDock(groups);
   startZoom();
