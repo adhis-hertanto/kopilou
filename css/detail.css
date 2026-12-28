@@ -1,18 +1,50 @@
+/* Half the page is the cup and stays put. The other half scrolls. */
 #detail{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--tint);animation:in .3s}
-#detail .in{min-height:100%;max-width:1240px;margin:auto;padding:84px 5vw 100px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center}
-#stage{position:relative;height:min(74vh,720px)}
-#stage canvas{position:absolute;pointer-events:none}
-#stage .shade{opacity:.55}
+#detail .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#hero{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tint) 35%,#fff),color-mix(in srgb,var(--tint) 80%,#fff))}
+#stage{position:absolute;inset:0}
+#detail canvas{position:absolute;pointer-events:none}
 #stage .body{animation:land .5s cubic-bezier(.2,.8,.3,1.1)}
 @keyframes land{from{transform:translateY(-40px);opacity:0}}
-#info h2{font-size:clamp(38px,5.4vw,76px);line-height:1;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
-#info .grp{font-size:18px;margin-bottom:14px}
-#info .note{margin:20px 0 28px}
-#info ul{list-style:none;border-top:1px solid #0003;max-width:440px}
-#info li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #0003}
-#info li b{font-weight:500;text-align:right}
-.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:var(--round);padding:3px 14px 4px;font-size:15px}
-#step{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
-#step .round{background:#fff9;color:var(--ink)}
-#step .round:hover{background:#fff}
-@media(max-width:700px){#detail .in{grid-template-columns:minmax(0,1fr);padding:72px 20px 40px;gap:8px;align-content:start}#stage{height:46vh}}
+#step{position:absolute;right:22px;bottom:22px;display:flex;gap:8px}
+#step button{display:grid;place-items:center;width:var(--button);height:var(--button);border:1px solid #38313080;border-radius:var(--corner);background:#fff9}
+#step button:hover{background:#fff}
+#dlist{position:fixed;left:75%;bottom:22px;transform:translateX(-50%);z-index:11}
+
+#side{padding:0 36px 96px}
+#info{min-height:100vh;min-height:100dvh;padding:84px 0 96px;display:grid;grid-template:auto 1fr / minmax(0,1.35fr) minmax(0,1fr);gap:32px 40px}
+#head{grid-column:1/-1}
+#info h2{font-size:clamp(44px,6.4vw,108px);line-height:.95;font-weight:500;letter-spacing:-.035em;text-wrap:balance;margin-left:-.04em}
+#info .note{margin-top:24px}
+#info .note:empty{display:none}
+.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:var(--corner);padding:3px 10px 4px;font-size:15px}
+#facts{align-self:end}
+#facts h3,#related h3{font-size:26px;font-weight:400;line-height:1.15;letter-spacing:-.01em}
+#facts dl{margin:14px 0 0;font-size:15px}
+#facts dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:9px 0;border-bottom:1px solid #38313066}
+#facts dt{color:#383130cc}
+#facts dd{margin:0}
+#closeup{position:relative;align-self:end;aspect-ratio:3/4;overflow:hidden;background:color-mix(in srgb,var(--tint) 45%,#fff)}
+#closeup canvas{inset:0;width:100%;height:100%}
+
+#related h3{font-size:34px;margin-bottom:24px}
+#related ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+#related a{display:block;text-decoration:none;font-size:15px}
+.card{position:relative;display:block;aspect-ratio:1;margin-bottom:8px;overflow:hidden;border:1px solid #38313059;border-radius:8px;transition:background .2s}
+.card .ico{position:absolute;right:12px;top:12px;width:18px;height:18px;opacity:.6}
+.card canvas{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#related a:hover .card{background:#fff5}
+#related a:hover .card canvas{transform:scale(1.08)}
+
+@media(max-width:1180px){#info{grid-template-columns:minmax(0,1fr)}#closeup{display:none}}
+@media(max-width:900px){
+  #detail .in{grid-template-columns:minmax(0,1fr)}
+  #dlogo{position:absolute}
+  #hero{position:relative;height:62vh;height:62svh}
+  #side{padding:0 20px 90px}
+  #info{min-height:0;padding:28px 0 56px}
+  #related h3{font-size:28px;margin-bottom:16px}
+  #related ul{gap:18px 12px}
+  #step{right:14px;bottom:14px}
+  #dlist{left:50%;bottom:14px}
+}

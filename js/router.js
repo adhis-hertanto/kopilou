@@ -5,7 +5,7 @@ import * as detail from './detail.js';
 
 const $ = s => document.querySelector(s);
 const pages = { detail: $('#detail'), menu: $('#menu') };
-const behind = [$('#floor'), $('#dock')];
+const behind = ['#floor', '#logo', '#dock', '#view'].map($);
 const title = document.title;
 
 let drinks = [], current = null, returnTo = null;
@@ -19,7 +19,7 @@ export function open(hash) {
   go(hash);
 }
 
-const close = () => go('');
+export const close = () => go('');
 
 function turn(by) {
   const list = sequence(current), n = list.length;
@@ -40,7 +40,8 @@ function route() {
     const page = current ? pages.detail : pages.menu;
     if (current) {
       const list = sequence(current), i = list.indexOf(current), n = list.length;
-      detail.show(current, [list[(i + 1) % n], list[(i - 1 + n) % n]]);
+      const related = drinks.filter(d => d.group === current.group && d !== current);
+      detail.show(current, related, [list[(i + 1) % n], list[(i - 1 + n) % n]]);
     }
     if (!page.contains(document.activeElement)) page.querySelector('.close').focus({ preventScroll: true });
   } else if (wasOpen) {

@@ -1,20 +1,25 @@
 // The endless floor. Only the cups in view exist in the page.
+import { setLabel } from './cursor.js';
 import { density, load, paint, place } from './images.js';
+import { ease } from './scroll.js';
 
 const CUP = 250;                      // cup height on the floor, before the camera scale
 const COL = 250, ROW = 400;           // distance between cups
 const LOADS = 6;                      // pictures fetched at the same time
+const ZOOMS = [.6, .8, 1, 1.25];    // steps of the zoom buttons, times the standard scale
 const TRIES = 2;                      // attempts per picture before showing only its name
 
 const floor = document.querySelector('#floor');
-const cursor = document.querySelector('#cursor');
 const notice = document.querySelector('#load');
 
-export const camera = { x: 0, y: -60, vx: 0, vy: 0, scale: 1 };
+// vx and vy are momentum, in px per 1/60 s. restX and restY are wheel distance still to travel.
+export const camera = { x: 0, y: -60, vx: 0, vy: 0, restX: 0, restY: 0, scale: 1 };
+export const still = () => Object.assign(camera, { vx: 0, vy: 0, restX: 0, restY: 0 });
 export const pointer = { x: -1, y: -1, over: false, held: false, moved: false };
 
 let drinks = [], mixed = [], shown = [], step = 1, pick = () => {};
-let hover = null, frameId = 0;
+let hover = null, frameId = 0, before = 0, moving = false, zoom = ZOOMS.indexOf(1), target = 1;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const cells = new Map();              // "column,row" to { el, drink, x, y, dressed }
 
 const mod = (a, n) => ((a % n) + n) % n;
@@ -53,18 +58,32 @@ export function setFilter(group) {
 }
 
 export function goToStart() {
-  Object.assign(camera, { x: 0, y: -60, vx: 0, vy: 0 });
+  Object.assign(still(), { x: 0, y: -60 });
   wake();
 }
 
 // The drinks to step through with previous and next.
 export const sequence = drink => shown.includes(drink) ? shown : drinks;
 
-// How far back the camera stands. This is the only scale there is.
+// How far back the camera stands. Only the zoom buttons and the screen size change it.
 function fit() {
-  camera.scale = innerWidth < 700 ? .55 : .77;
-  floor.style.setProperty('--z', camera.scale);
+  target = (innerWidth < 700 ? .55 : .77) * ZOOMS[zoom];
+  setScale(target);
   wake();
+}
+
+function setScale(scale) {
+  camera.scale = scale;
+  floor.style.setProperty('--z', scale);
+}
+
+export const canZoom = by => zoom + by in ZOOMS;
+export function zoomBy(by) {
+  if (!canZoom(by)) return;
+  const before = camera.scale;
+  zoom += by;
+  fit();
+  if (!calm.matches) setScale(before);                     // glides to the target, frame by frame
 }
 
 /* ---------- Cups ---------- */
@@ -89,7 +108,7 @@ function addCell(c, r, key) {
   button.addEventListener('click', e => { if (!pointer.moved || !e.detail) pick(drink.id); });
   button.addEventListener('focus', () => {
     if (!button.matches(':focus-visible')) return;
-    Object.assign(camera, { x: at.x, y: at.y - CUP / 2, vx: 0, vy: 0 });
+    Object.assign(still(), { x: at.x, y: at.y - CUP / 2 });
     wake();
   });
   cells.set(key, cell);
@@ -172,32 +191,39 @@ export function setHover(cell) {
   if (cell === hover) return;
   hover?.el.classList.remove('on');
   hover = cell;
-  if (cell) {
-    cell.el.classList.add('on');
-    cursor.firstElementChild.textContent = cell.drink.name;
-  }
-  cursor.classList.toggle('show', !!cell);
+  cell?.el.classList.add('on');
+  setLabel(cell?.drink.name);
 }
 
 function aim() {                      // also runs while the floor slides under a still mouse
-  cursor.style.transform = `translate3d(${pointer.x}px,${pointer.y}px,0)`;
   if (!pointer.over || pointer.held && pointer.moved) return setHover(null);
   setHover(document.elementFromPoint(pointer.x, pointer.y)?.cell || null);
 }
 
 /* ---------- Movement ---------- */
-function frame() {
+function frame(now) {
   frameId = 0;
   if (!shown.length) return;
+  // Everything is timed, so it moves at the same speed on every screen.
+  const ms = moving ? Math.max(0, Math.min(now - before, 50)) : 1000 / 60, beats = ms * 60 / 1000;
+  before = now;
   if (!pointer.held) {
-    camera.x += camera.vx;
-    camera.y += camera.vy;
-    camera.vx *= .94;
-    camera.vy *= .94;
+    camera.x += camera.vx * beats;
+    camera.y += camera.vy * beats;
+    camera.vx *= .94 ** beats;
+    camera.vy *= .94 ** beats;
   }
+  const share = Math.abs(camera.restX) + Math.abs(camera.restY) < .5 ? 1 : ease(ms);
+  camera.x += camera.restX * share;
+  camera.y += camera.restY * share;
+  camera.restX *= 1 - share;
+  camera.restY *= 1 - share;
+  const left = target - camera.scale;
+  if (left) setScale(Math.abs(left) < .002 ? target : camera.scale + left * ease(ms, 85));
   draw();
   feed();
   aim();
-  if (!pointer.held && Math.abs(camera.vx) + Math.abs(camera.vy) > .05) wake();
+  moving = target !== camera.scale || share < 1 || !pointer.held && Math.abs(camera.vx) + Math.abs(camera.vy) > .05;
+  if (moving) wake();
 }
 export function wake() { if (!frameId) frameId = requestAnimationFrame(frame); }

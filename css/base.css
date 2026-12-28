@@ -8,11 +8,25 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* Shared by the drink page and the menu */
-.round{height:48px;border-radius:var(--round);background:var(--ink);color:#fff;padding:0 22px}
-.round:hover{background:var(--ink-deep)}
-.close{position:fixed;right:24px;top:20px;z-index:12}
+/* Controls shared by the floor, the drink page and the menu */
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.solid{height:var(--button);border-radius:var(--corner);background:var(--ink);color:#fff;padding:0 16px;font-size:15px;font-weight:500}
+.solid:hover{background:var(--ink-deep)}
+.close{position:fixed;right:22px;top:20px;z-index:12}
+.logo{position:fixed;left:22px;top:20px;z-index:6}
+.logo img{display:block;width:104px;height:auto;filter:drop-shadow(0 0 5px var(--floor)) drop-shadow(0 0 5px var(--floor))}
+#detail .logo img{filter:none}
+/* A button made of two boxes: an icon and a word */
+.split{display:flex;height:var(--button);font-size:15px;font-weight:500;line-height:1;white-space:nowrap}
+.split .ico,.split span{box-sizing:border-box;height:100%;background:var(--floor);border:1px solid #38313080;border-radius:var(--corner)}
+.split .ico{width:var(--button);padding:calc((var(--button) - 22px)/2)}
+.split span{display:flex;align-items:center;padding:0 14px 1px;margin-left:-1px}
+.split:hover .ico,.split:hover span{background:var(--card)}
+.split.dark{color:#fff}
+.split.dark .ico,.split.dark span{background:var(--ink);border-color:var(--ink)}
+.split.dark span{margin-left:0}
+.split.dark:hover .ico,.split.dark:hover span{background:var(--ink-deep)}
 @keyframes in{from{opacity:0}}
-@media(max-width:700px){.close{right:16px;top:14px}}
+@media(max-width:900px){.close{right:14px;top:14px}.logo{left:14px;top:16px}.logo img{width:92px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

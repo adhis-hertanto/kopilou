@@ -67,19 +67,28 @@ function castShadow(drink, img) {
   return soft;
 }
 
+// A close look at the top of the drink. The canvas fills its box.
+export function paintCloseup(el, drink, { img }) {
+  const p = shape(drink), width = p.w * .62, height = width * 4 / 3;
+  const canvas = newCanvas(Math.round(width), Math.round(height));
+  canvas.getContext('2d').drawImage(img, p.x + p.w * .3, p.y + p.h * .03, width, height, 0, 0, canvas.width, canvas.height);
+  el.replaceChildren(canvas);
+}
+
 // Paints a loaded picture and its shadow into el, standing on el's (0,0).
+// Both grow from that point, so a cup that scales up on hover stays put with its shadow attached.
 export function paint(el, drink, { img, shadow }, height, pixels) {
   const p = shape(drink), box = place(drink, height), S = height / 200;
   const shade = newCanvas(SHADOW.width, SHADOW.height);
   shade.className = 'shade';
   shade.getContext('2d').drawImage(shadow, 0, 0);
-  shade.style.cssText = `width:${SHADOW.width * S}px;height:${SHADOW.height * S}px;left:${-SHADOW.x * S}px;top:${-SHADOW.y * S}px`;
+  shade.style.cssText = `width:${SHADOW.width * S}px;height:${SHADOW.height * S}px;left:${-SHADOW.x * S}px;top:${-SHADOW.y * S}px;transform-origin:${SHADOW.x * S}px ${SHADOW.y * S}px`;
 
   const body = newCanvas(Math.round(box.width * pixels), Math.round(box.height * pixels));
   body.className = 'body';
   const c = body.getContext('2d');
   c.imageSmoothingQuality = 'high';
   c.drawImage(img, p.x, p.y, p.w, p.h, 0, 0, body.width, body.height);
-  body.style.cssText = `width:${box.width}px;height:${box.height}px;left:${box.left}px;top:${box.top}px`;
+  body.style.cssText = `width:${box.width}px;height:${box.height}px;left:${box.left}px;top:${box.top}px;transform-origin:${-box.left}px ${-box.top}px`;
   el.prepend(shade, body);
 }

@@ -1,8 +1,10 @@
 // Loads the data, then starts each part and wires up the dock.
+import * as cursor from './cursor.js';
 import * as floor from './floor.js';
 import * as input from './input.js';
 import * as menu from './menu.js';
 import * as router from './router.js';
+import { soften } from './scroll.js';
 import { isMeasured, useMeasures } from './images.js';
 
 const $ = s => document.querySelector(s);
@@ -22,7 +24,7 @@ function showFilters(open) {
 function choose(group) {
   floor.setFilter(group);
   filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.group === group));
-  filter.querySelector('span').textContent = group || 'Filter';
+  filter.querySelector('span').textContent = group || 'filter';
 }
 
 function startDock(groups) {
@@ -39,16 +41,25 @@ function startDock(groups) {
   }));
   filter.addEventListener('click', () => showFilters(filters.hidden));
   addEventListener('pointerdown', e => { if (!e.target.closest('#filter,#filters')) showFilters(false); });
-  filter.parentElement.addEventListener('focusout', e => {
-    if (e.relatedTarget && !filter.parentElement.contains(e.relatedTarget)) showFilters(false);
+  $('#picker').addEventListener('focusout', e => {
+    if (e.relatedTarget && !$('#picker').contains(e.relatedTarget)) showFilters(false);
   });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || filters.hidden || router.isOpen()) return;
     showFilters(false);
     filter.focus();
   });
-  $('#list').addEventListener('click', () => router.open('menu'));
-  $('#logo').addEventListener('click', () => { floor.goToStart(); choose(''); });
+  for (const id of ['#list', '#dlist']) $(id).addEventListener('click', () => router.open('menu'));
+  const home = () => { floor.goToStart(); choose(''); };
+  $('#logo').addEventListener('click', home);
+  $('#dlogo').addEventListener('click', () => { home(); router.close(); });
+}
+
+function startZoom() {
+  const buttons = [[$('#out'), -1], [$('#in'), 1]];
+  const update = () => buttons.forEach(([button, by]) => button.setAttribute('aria-disabled', !floor.canZoom(by)));
+  buttons.forEach(([button, by]) => button.addEventListener('click', () => { floor.zoomBy(by); update(); }));
+  update();
 }
 
 try {
@@ -61,7 +72,10 @@ try {
   const drinks = all.filter(d => isMeasured(d) || console.warn('Not in data/cups.json, run scripts/update-data.py:', d.id));
   const groups = [...new Set(drinks.map(d => d.group))];
 
+  cursor.start();
+  ['#detail', '#menu'].forEach(page => soften($(page)));
   startDock(groups);
+  startZoom();
   menu.start(drinks, groups, site, router.open);
   floor.start(drinks, router.open);
   choose('');
