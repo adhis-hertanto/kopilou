@@ -83,4 +83,4 @@ Only `index.html`, `css`, `js`, `data` and `assets` are published.
 - `js/main.js`: starts everything and runs the dock and zoom buttons
 - `css/tokens.css`: colours, shared shapes and the font
 
-The font is Jost, under the SIL Open Font License in `assets/fonts/OFL.txt`.
+The font is Lato, under the SIL Open Font License in `assets/fonts/OFL.txt`.

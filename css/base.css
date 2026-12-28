@@ -1,6 +1,6 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow:hidden}
+body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.5 Lato,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -10,14 +10,14 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 
 /* Controls shared by the floor, the drink page and the menu */
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.solid{height:var(--button);border-radius:var(--corner);background:var(--ink);color:#fff;padding:0 16px;font-size:15px;font-weight:500}
+.solid{height:var(--button);border-radius:var(--corner);background:var(--ink);color:#fff;padding:0 16px;font-size:15px;font-weight:700}
 .solid:hover{background:var(--ink-deep)}
 .close{position:fixed;right:22px;top:20px;z-index:12}
 .logo{position:fixed;left:22px;top:20px;z-index:6}
 .logo img{display:block;width:104px;height:auto;filter:drop-shadow(0 0 5px var(--floor)) drop-shadow(0 0 5px var(--floor))}
 #detail .logo img{filter:none}
 /* A button made of two boxes: an icon and a word */
-.split{display:flex;height:var(--button);font-size:15px;font-weight:500;line-height:1;white-space:nowrap}
+.split{display:flex;height:var(--button);font-size:15px;font-weight:700;line-height:1;white-space:nowrap}
 .split .ico,.split span{box-sizing:border-box;height:100%;background:var(--floor);border:1px solid #38313080;border-radius:var(--corner)}
 .split .ico{width:var(--button);padding:calc((var(--button) - 22px)/2)}
 .split span{display:flex;align-items:center;padding:0 14px 1px;margin-left:-1px}
