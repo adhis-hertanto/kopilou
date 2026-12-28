@@ -1,0 +1,311 @@
+[
+  {
+    "id": "kampung-latte",
+    "name": "Kampung Latte",
+    "group": "Kampung Kopi",
+    "tint": "#e6cf9f",
+    "badge": "Top seller",
+    "image": "assets/cups/kampung-latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "kampung-vanilla",
+    "name": "Kampung Vanilla",
+    "group": "Kampung Kopi",
+    "tint": "#ece4c4",
+    "image": "assets/cups/kampung-vanilla.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "kampung-rose",
+    "name": "Kampung Rose",
+    "group": "Kampung Kopi",
+    "tint": "#f0c9d6",
+    "image": "assets/cups/kampung-rose.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "hitam-putih-vanilla",
+    "name": "Hitam Putih Vanilla",
+    "group": "Kampung Kopi",
+    "tint": "#ddd3bf",
+    "image": "assets/cups/hitam-putih-vanilla.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "butternut-latte",
+    "name": "Butternut Latte",
+    "group": "Kampung Kopi",
+    "tint": "#e9bf86",
+    "badge": "Top seller",
+    "image": "assets/cups/butternut-latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso",
+    "group": "Espresso",
+    "tint": "#d9b594",
+    "image": "assets/cups/espresso.webp",
+    "size": 0.78,
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "black",
+    "name": "Black",
+    "group": "Espresso",
+    "tint": "#cfc4bc",
+    "image": "assets/cups/black.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "latte",
+    "name": "Latte",
+    "group": "Espresso",
+    "tint": "#e6cdb0",
+    "image": "assets/cups/latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "cappucino",
+    "name": "Cappucino",
+    "group": "Espresso",
+    "tint": "#e3cbb2",
+    "image": "assets/cups/cappucino.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "spanish-latte",
+    "name": "Spanish Latte",
+    "group": "Espresso",
+    "tint": "#efdcae",
+    "image": "assets/cups/spanish-latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "raspberry-latte",
+    "name": "Raspberry Latte",
+    "group": "Espresso",
+    "tint": "#f0c2d0",
+    "badge": "Recommended",
+    "image": "assets/cups/raspberry-latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "caramel-macchiato",
+    "name": "Caramel Macchiato",
+    "group": "Espresso",
+    "tint": "#eac696",
+    "image": "assets/cups/caramel-macchiato.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "koko-asli",
+    "name": "Koko Asli",
+    "group": "Koko",
+    "tint": "#d6bba9",
+    "image": "assets/cups/koko-asli.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "mocha-kampung",
+    "name": "Mocha Kampung",
+    "group": "Koko",
+    "tint": "#d9bd9f",
+    "image": "assets/cups/mocha-kampung.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "mocha-espresso",
+    "name": "Mocha Espresso",
+    "group": "Koko",
+    "tint": "#dcbfa8",
+    "image": "assets/cups/mocha-espresso.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "koko-strawberry",
+    "name": "Koko Strawberry",
+    "group": "Koko",
+    "tint": "#f0b3b6",
+    "image": "assets/cups/koko-strawberry.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "koko-mint",
+    "name": "Koko Mint",
+    "group": "Koko",
+    "tint": "#b5e6d0",
+    "badge": "Recommended",
+    "image": "assets/cups/koko-mint.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "koko-krim-sea-salt",
+    "name": "Koko Krim Sea Salt",
+    "group": "Koko",
+    "tint": "#d8cbc2",
+    "image": "assets/cups/koko-krim-sea-salt.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "koko-raspberry",
+    "name": "Koko Raspberry",
+    "group": "Koko",
+    "tint": "#eeb8c4",
+    "image": "assets/cups/koko-raspberry.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "matcha-latte",
+    "name": "Matcha Latte",
+    "group": "Matcha",
+    "tint": "#cfdca0",
+    "image": "assets/cups/matcha-latte.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "matcha-oat",
+    "name": "Matcha Oat",
+    "group": "Matcha",
+    "tint": "#dadfb2",
+    "image": "assets/cups/matcha-oat.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "matcha-cream",
+    "name": "Matcha Cream",
+    "group": "Matcha",
+    "tint": "#c6d695",
+    "image": "assets/cups/matcha-cream.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "hojicha",
+    "name": "Hojicha",
+    "group": "Matcha",
+    "tint": "#dccbb6",
+    "image": "assets/cups/hojicha.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "matcha-honey-longan",
+    "name": "Matcha Honey Longan",
+    "group": "Matcha",
+    "tint": "#ead9a6",
+    "badge": "Recommended",
+    "image": "assets/cups/matcha-honey-longan.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "matcha-strawberry",
+    "name": "Matcha Strawberry",
+    "group": "Matcha",
+    "tint": "#f0bdb8",
+    "image": "assets/cups/matcha-strawberry.webp",
+    "served": "Panas or sejuk (hot or iced)",
+    "extras": ["Add shot", "Flavour, drizzle or cream", "Change to oatmilk"]
+  },
+  {
+    "id": "pure-press-orange",
+    "name": "Pure Press Orange",
+    "group": "Refresher",
+    "tint": "#fcd268",
+    "image": "assets/cups/pure-press-orange.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "lychee-lemon-bloom",
+    "name": "Lychee Lemon Bloom",
+    "group": "Refresher",
+    "tint": "#f7c0c4",
+    "badge": "Top seller",
+    "image": "assets/cups/lychee-lemon-bloom.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "blueberry-lemonade",
+    "name": "Blueberry Lemonade",
+    "group": "Refresher",
+    "tint": "#c3c6ec",
+    "image": "assets/cups/blueberry-lemonade.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "longan-honey-lemonade",
+    "name": "Longan Honey Lemonade",
+    "group": "Refresher",
+    "tint": "#f7dfae",
+    "image": "assets/cups/longan-honey-lemonade.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "strawberry-lemonade",
+    "name": "Strawberry Lemonade",
+    "group": "Refresher",
+    "tint": "#f6a9a8",
+    "image": "assets/cups/strawberry-lemonade.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "just-lemonade",
+    "name": "Just Lemonade",
+    "group": "Refresher",
+    "tint": "#f7ea9c",
+    "image": "assets/cups/just-lemonade.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "sparkling-orange",
+    "name": "Sparkling Orange",
+    "group": "Refresher",
+    "tint": "#fbc583",
+    "image": "assets/cups/sparkling-orange.webp"
+  },
+  {
+    "id": "orange-yakult",
+    "name": "Orange Yakult",
+    "group": "Refresher",
+    "tint": "#f9d6a0",
+    "image": "assets/cups/orange-yakult.webp",
+    "madeWith": "Sparkling or still water"
+  },
+  {
+    "id": "sparkling-water",
+    "name": "Sparkling Water",
+    "group": "Refresher",
+    "tint": "#cfe0e4",
+    "image": "assets/cups/sparkling-water.webp"
+  },
+  {
+    "id": "drinking-water",
+    "name": "Drinking Water",
+    "group": "Refresher",
+    "tint": "#d3e2e9",
+    "image": "assets/cups/drinking-water.webp"
+  }
+]
