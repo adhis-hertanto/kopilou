@@ -102,3 +102,13 @@ export function paint(el, drink, { img, shadow }, height, pixels) {
   body.style.cssText = `width:${box.width}px;height:${box.height}px;left:${box.left}px;top:${box.top}px;transform-origin:${-box.left}px ${-box.top}px`;
   el.prepend(shade, body);
 }
+
+// Fills el with a piece of the picture from inside the cup's opening: ice, foam or garnish, up close.
+const CLOSE = { x: .43, y: .08, width: .42 };              // shares of the cup's width
+export function paintCloseup(el, drink, { img }, pixels) {
+  const m = measures[drink.image], canvas = newCanvas(Math.round(el.clientWidth * pixels), Math.round(el.clientHeight * pixels));
+  const width = m.w * CLOSE.width, c = canvas.getContext('2d');
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(img, m.x + m.w * CLOSE.x, m.y + m.w * CLOSE.y, width, width * canvas.height / canvas.width, 0, 0, canvas.width, canvas.height);
+  el.replaceChildren(canvas);
+}

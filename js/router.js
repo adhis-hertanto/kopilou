@@ -1,6 +1,6 @@
 // The address decides what is open: #menu, #<drink id>, or nothing for the floor.
 // Also looks after focus and keys while a dialog is open.
-import { pointer, quietly, sequence, setHover, settle, wake } from './floor.js';
+import { pointer, quietly, sequence, setHover, still, wake } from './floor.js';
 import * as detail from './detail.js';
 
 const $ = s => document.querySelector(s);
@@ -10,9 +10,8 @@ const title = document.title;
 
 let drinks = [], returnTo = null;
 let view = '', current = null;        // '', 'menu' or a drink, and that drink
-let closing = false;                  // the cup is on its way back to the floor
 
-export const isOpen = () => !!view || closing;
+export const isOpen = () => !!view;
 
 const go = hash => { if (location.hash.slice(1) === hash) route(); else location.hash = hash; };
 
@@ -29,7 +28,7 @@ function turn(by) {
 }
 
 function route() {
-  const hash = location.hash.slice(1), last = current, next = drinks.find(d => d.id === hash) || (hash === 'menu' ? hash : '');
+  const hash = location.hash.slice(1), next = drinks.find(d => d.id === hash) || (hash === 'menu' ? hash : '');
   if (next === view) return;
   view = next;
   current = hash === 'menu' ? null : next || null;
@@ -37,41 +36,28 @@ function route() {
   setHover(null);
   pointer.over = false;
 
-  if (!view && last) {
-    closing = true;
-    pages.detail.inert = true;
-    detail.close().then(cup => { if (cup !== undefined) finish(cup); });
-    return;
-  }
-  closing = false;
-  if (!view) return finish(null);
+  if (!view) return finish();
+  still();
   behind.forEach(el => { el.inert = true; });
-  pages.detail.inert = false;
   pages.menu.hidden = !!current;
   pages.detail.hidden = !current;
   document.documentElement.classList.toggle('viewing', !!current);
   if (current) {
     const list = sequence(current), i = list.indexOf(current), n = list.length;
     const related = drinks.filter(d => d.group === current.group && d !== current);
-    detail.show(current, related, [list[(i + 1) % n], list[(i - 1 + n) % n]], !!last);
-  } else {
-    detail.leave();
-    settle();
-  }
+    detail.show(current, related, [list[(i + 1) % n], list[(i - 1 + n) % n]]);
+  } else detail.leave();
   const page = current ? pages.detail : pages.menu;
   if (!page.contains(document.activeElement)) page.querySelector('.close').focus({ preventScroll: true });
 }
 
-// Back on the floor. `cup` is the button of the cup that was open, if there is one.
-function finish(cup) {
-  closing = false;
+// Back on the floor.
+function finish() {
   pages.menu.hidden = pages.detail.hidden = true;
-  pages.detail.inert = false;
   document.documentElement.classList.remove('viewing');
   detail.leave();
   behind.forEach(el => { el.inert = false; });
-  const cameFromCup = returnTo && (returnTo.cell || !returnTo.isConnected);
-  quietly((cameFromCup && cup) || (returnTo?.isConnected && returnTo !== document.body && returnTo) || $('#list'));
+  quietly(returnTo?.isConnected && returnTo !== document.body ? returnTo : $('#list'));
   returnTo = null;
   wake();
 }
