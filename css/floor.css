@@ -1,0 +1,25 @@
+#floor{position:fixed;inset:0;overflow:hidden;overflow:clip;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--floor);outline:0}
+#floor.drag{cursor:grabbing}
+.cup{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.cup canvas{position:absolute;pointer-events:none}
+.cup.arrived canvas{animation:in .35s}
+.cup .body{transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.cup .shade{transition:opacity .35s}
+.cup button{position:absolute;cursor:none;clip-path:polygon(4% 20%,18% 5%,50% 0,82% 5%,96% 20%,82% 92%,64% 100%,36% 100%,18% 92%)}
+.cup button:focus-visible{clip-path:none;border-radius:24px}
+.drag .cup button{cursor:grabbing}
+.cup.on .body{transform:translateY(-14px)}
+.cup.on .shade{opacity:.72}
+.cup:has(:focus-visible) .tag,.cup.missing .tag{opacity:1}
+.tag{position:absolute;top:10px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:calc(14px/var(--z,1));line-height:1.2;opacity:0;pointer-events:none}
+@media(hover:none){.tag{opacity:1}}
+
+/* The pill that replaces the cursor over a cup */
+#cursor{position:fixed;left:0;top:0;z-index:5;pointer-events:none;opacity:0;will-change:transform}
+#cursor.show{opacity:1}
+#cursor span{display:flex;gap:.6em;align-items:baseline;white-space:nowrap;background:var(--ink);color:#fff;border-radius:var(--round);padding:9px 20px 10px;font-weight:500;font-size:20px;line-height:1.2;transform:translate(-50%,-50%) scale(.5);transition:transform .22s cubic-bezier(.2,.9,.3,1.3)}
+#cursor.show span{transform:translate(-50%,-50%)}
+
+#hint{position:fixed;right:22px;top:20px;z-index:4;background:var(--card);border-radius:var(--round);padding:9px 18px 10px;box-shadow:var(--shadow);pointer-events:none;font-size:16px;transition:opacity .5s}
+#load{position:fixed;inset:0;display:grid;place-items:center;padding:20px;text-align:center;pointer-events:none;z-index:3}
+@media(max-width:600px){#hint{right:12px;top:12px;font-size:14px;padding:7px 14px 8px}}

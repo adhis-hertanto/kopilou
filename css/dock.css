@@ -1,0 +1,16 @@
+#dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:8px}
+.pill{position:relative;display:flex;align-items:center;height:60px;padding:6px;background:var(--card);border-radius:var(--round);box-shadow:var(--shadow)}
+.pill>button{height:48px;border-radius:var(--round);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.pill>button:hover{background:var(--card-hover)}
+#logo{padding:5px 16px 0 18px}
+#logo img{display:block;width:112px;height:auto}
+#list{width:48px;justify-content:center}
+#list,#list:hover{background:var(--ink);color:#fff}
+#list:hover{background:var(--ink-deep)}
+#filter{padding:0 20px 0 16px}
+#dock .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+#filters{position:absolute;right:0;bottom:70px;min-width:190px;padding:8px;display:grid;background:var(--card);border-radius:26px;box-shadow:0 6px 28px #0003}
+#filters button{height:44px;padding:0 18px;border-radius:var(--round);text-align:left;white-space:nowrap}
+#filters button:hover{background:var(--card-hover)}
+#filters [aria-pressed=true],#filters [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+@media(max-width:600px){#dock{bottom:14px}#logo img{width:96px}#logo{padding-inline:12px}}

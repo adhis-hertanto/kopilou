@@ -1,0 +1,12 @@
+#menu{position:fixed;inset:0;z-index:10;background:var(--floor);overflow:auto;animation:in .25s}
+#menu .in{max-width:1240px;margin:auto;padding:26px 5vw 80px}
+#menu h2{font-size:44px;line-height:1.05;margin-bottom:34px}
+#cols{columns:3 300px;column-gap:56px}
+#cols section{break-inside:avoid;margin-bottom:36px}
+#cols h3{font-size:24px;margin-bottom:6px}
+#cols button,#cols p,#cols a{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;align-items:center;border-top:1px solid #38313033;text-align:left}
+#cols a{text-decoration:none}
+#cols button:hover,#cols a:hover{padding-left:10px;background:#fff6}
+#cols .visit p,#cols .visit a{padding-block:8px}
+#cols .visit span:last-child{overflow-wrap:anywhere;white-space:pre-line}
+#cols .visit span+span{text-align:right}

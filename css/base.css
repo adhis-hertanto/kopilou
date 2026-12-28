@@ -1,0 +1,18 @@
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Shared by the drink page and the menu */
+.round{height:48px;border-radius:var(--round);background:var(--ink);color:#fff;padding:0 22px}
+.round:hover{background:var(--ink-deep)}
+.close{position:fixed;right:24px;top:20px;z-index:12}
+@keyframes in{from{opacity:0}}
+@media(max-width:700px){.close{right:16px;top:14px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

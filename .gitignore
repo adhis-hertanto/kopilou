@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+node_modules/
+_site/
+# The repo is public. Prototype and menu reference material never belongs in it.
+*.zip
+reference/
+kopilou-prototype/

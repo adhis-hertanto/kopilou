@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kopilou, a coffee shop in Malaysia</title>
+<meta name="description" content="Every drink on the Kopilou menu, set down on one endless floor. Wander around, then pick a cup to see how it is served.">
+<!-- Preview only. Remove this line when the site is ready to be found in search. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ddd5cb">
+<!-- Social previews need full addresses. Change these if the site moves. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kopilou">
+<meta property="og:title" content="Kopilou, a coffee shop in Malaysia">
+<meta property="og:description" content="Every drink on the Kopilou menu, set down on one endless floor.">
+<meta property="og:url" content="https://adhis-hertanto.github.io/kopilou/">
+<meta property="og:image" content="https://adhis-hertanto.github.io/kopilou/assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kopilou drinks standing on a warm stone floor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/floor.css">
+<link rel="stylesheet" href="css/dock.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="modulepreload" href="js/floor.js">
+<link rel="modulepreload" href="js/input.js">
+<link rel="modulepreload" href="js/images.js">
+<link rel="modulepreload" href="js/router.js">
+<link rel="modulepreload" href="js/detail.js">
+<link rel="modulepreload" href="js/menu.js">
+<script type="module" src="js/main.js"></script>
+<noscript><style>body{overflow:auto}#dock,#floor,#hint,#load{display:none}.plain{max-width:640px;margin:auto;padding:40px 20px}.plain h2{margin-top:28px}.plain ul{padding-left:20px}</style></noscript>
+</head>
+<body>
+<h1 class="sr-only">Kopilou</h1>
+<p id="hint">Drag or scroll to look around</p>
+<p id="load" role="status">Setting the drinks down…</p>
+
+<!-- The dock comes before the floor, because tabbing through an endless floor never ends. -->
+<nav id="dock" aria-label="Main">
+  <div class="pill">
+    <button id="logo" aria-label="Kopilou, back to the start"><img src="assets/logo.svg" width="1420" height="462" alt="" draggable="false"></button>
+    <button id="list" aria-label="Open the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="pill">
+    <button id="filter" aria-expanded="false" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.600"/><circle cx="9" cy="17" r="2.600"/></svg><span>Filter</span></button>
+    <div id="filters" role="group" aria-label="Filter drinks" hidden></div>
+  </div>
+</nav>
+
+<main id="floor" tabindex="-1" aria-label="Drinks floor. Use the arrow keys to move around."></main>
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<section id="detail" role="dialog" aria-modal="true" aria-labelledby="dname" hidden>
+  <button class="round close" id="dclose">Close</button>
+  <div class="in">
+    <div id="stage"></div>
+    <div id="info">
+      <p class="grp"></p>
+      <h2 id="dname" aria-live="polite"></h2>
+      <p class="note"></p>
+      <ul></ul>
+      <div id="step"><button class="round" id="prev">Previous</button><button class="round" id="next">Next drink</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" role="dialog" aria-modal="true" aria-labelledby="mname" hidden>
+  <button class="round close" id="mclose">Close</button>
+  <div class="in"><h2 id="mname">Menu</h2><div id="cols"></div></div>
+</section>
+
+<noscript>
+  <div class="plain">
+    <img src="assets/logo.svg" width="180" height="59" alt="Kopilou">
+    <p>Turn on JavaScript to walk around the floor. These are our drinks:</p>
+<!-- drinks:start, written by scripts/update-data.py -->
+      <h2>Kampung Kopi</h2>
+      <ul>
+        <li>Kampung Latte</li>
+        <li>Kampung Vanilla</li>
+        <li>Kampung Rose</li>
+        <li>Hitam Putih Vanilla</li>
+        <li>Butternut Latte</li>
+      </ul>
+      <h2>Espresso</h2>
+      <ul>
+        <li>Espresso</li>
+        <li>Black</li>
+        <li>Latte</li>
+        <li>Cappucino</li>
+        <li>Spanish Latte</li>
+        <li>Raspberry Latte</li>
+        <li>Caramel Macchiato</li>
+      </ul>
+      <h2>Koko</h2>
+      <ul>
+        <li>Koko Asli</li>
+        <li>Mocha Kampung</li>
+        <li>Mocha Espresso</li>
+        <li>Koko Strawberry</li>
+        <li>Koko Mint</li>
+        <li>Koko Krim Sea Salt</li>
+        <li>Koko Raspberry</li>
+      </ul>
+      <h2>Matcha</h2>
+      <ul>
+        <li>Matcha Latte</li>
+        <li>Matcha Oat</li>
+        <li>Matcha Cream</li>
+        <li>Hojicha</li>
+        <li>Matcha Honey Longan</li>
+        <li>Matcha Strawberry</li>
+      </ul>
+      <h2>Refresher</h2>
+      <ul>
+        <li>Pure Press Orange</li>
+        <li>Lychee Lemon Bloom</li>
+        <li>Blueberry Lemonade</li>
+        <li>Longan Honey Lemonade</li>
+        <li>Strawberry Lemonade</li>
+        <li>Just Lemonade</li>
+        <li>Sparkling Orange</li>
+        <li>Orange Yakult</li>
+        <li>Sparkling Water</li>
+        <li>Drinking Water</li>
+      </ul>
+<!-- drinks:end -->
+  </div>
+</noscript>
+</body>
+</html>

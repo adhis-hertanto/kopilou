@@ -1,0 +1,14 @@
+@font-face{font-family:Jost;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-400.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-500.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-700.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+  --floor:#ddd5cb;
+  --ink:#383130;
+  --ink-deep:#1f1c1d;
+  --card:#fafafa;
+  --card-hover:#e6e4e4;
+  --shadow:0 6px 22px #3831302b;
+  --round:99px;
+}
